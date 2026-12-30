@@ -1,0 +1,1 @@
+# vehicle-release-receive-infographic
