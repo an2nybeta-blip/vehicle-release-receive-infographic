@@ -1,0 +1,4 @@
+const http=require('http'),fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'..','netlify-app','public');
+const T={'.html':'text/html','.js':'text/javascript','.mp3':'audio/mpeg','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json'};
+http.createServer((q,r)=>{if(q.url.startsWith('/api/')){const p=http.request({host:'127.0.0.1',port:9999,path:q.url,method:q.method,headers:q.headers},x=>{r.writeHead(x.statusCode,x.headers);x.pipe(r)});q.pipe(p);p.on('error',e=>{r.writeHead(502);r.end()});return}
+ let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(8890);

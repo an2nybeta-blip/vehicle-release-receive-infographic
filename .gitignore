@@ -1,0 +1,13 @@
+# build output
+build/
+netlify-app/public/
+# installed packages / local tooling
+node_modules/
+.netlify/
+__pycache__/
+# secrets: never commit
+.env
+.env.*
+.sess
+*.pem
+*.key

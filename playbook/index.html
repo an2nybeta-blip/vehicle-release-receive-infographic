@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyRide Unit Handler: Release &amp; Receiving Operation</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="An autoplaying, narrated vertical swipe-up guide for a car and motorcycle rental's unit handler (release and receiving operation), made for phones. Slides advance on their own with a Filipino/Taglish voice-over, captions and light background music, and can also be swiped by hand. Covers the daily routine: getting booking details, washing cars, release inspection, client video questions, WhatsApp reporting, receive inspection, damage handling and the end-of-day report. Works like a story reel or video explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly coach, Taglish, quick to follow on a phone
+   IDEA: a vertical story reel (swipe up like Reels/TikTok) in EasyRide's own look
+   PICTURE: each slide is one full screen: big steps, tap-able checklists, car shot guides
+   COLOUR and TYPE: same as easyridemanila.com: black bands, EasyRide gold #F5B800, white; Archivo + IBM Plex Sans + IBM Plex Mono labels. Red only for mistakes.
+   LAYOUT: header with story bars, vertical snap deck, caption, controls */
+:root{color-scheme:dark;--bg:#0C0C0C;--card:#151515;--ink:#F5F5F3;--mut:#ABABA6;--line:#2A2A28;--soft:#222;
+--gr:linear-gradient(90deg,#F5B800,#F5B800);--gold:#F5B800;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--rel:#F5B800;--relt:rgba(245,184,0,.16);--rec:#F5B800;--rect:rgba(245,184,0,.16);--eod:#F5B800;--eodt:rgba(245,184,0,.16);
+--wbg:rgba(245,184,0,.13);--wfg:#FFE08A;--sbg:rgba(237,34,36,.16);--sfg:#FFC9C9;--sbd:#ED2224;--gbg:rgba(52,211,153,.12);--gfg:#C7F9E3;--gbd:#34D399}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+h1,h2,.gk,.hd{font-family:Archivo,"Arial Narrow",Arial,sans-serif;letter-spacing:-.015em}
+button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #F5B800;outline-offset:2px}
+.app{height:100dvh;display:flex;flex-direction:column;position:relative}
+.wrap{max-width:520px;margin:0 auto;width:100%}
+.top{flex:none;background:#000;padding:8px 14px 9px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:9px;font:italic 800 19px/1 Archivo,sans-serif;letter-spacing:-.01em;text-transform:uppercase}.logo .lm{flex:none;width:32px;height:32px;border-radius:7px;background:var(--gold);display:grid;place-items:center}.logo .lt{display:block}
+.logo b{color:var(--gold);font-weight:800;padding-right:2px}
+.logo small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.14em;color:var(--gold);margin-top:4px;font-style:normal}
+.brand>small{font:500 12px var(--mono);color:var(--mut)}
+.bars{display:flex;gap:3px;margin:8px 0}
+.bars i{flex:1;height:4px;border-radius:2px;background:#2A2A2A;overflow:hidden;position:relative}
+.bars b{position:absolute;inset:0;width:0;background:var(--gr)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:36px;padding:0 15px;border-radius:999px;border:1px solid #333;background:transparent;color:#DDD;font-size:13px;font-weight:500}
+.chips button.on{background:var(--gr);color:#000;border-color:transparent;font-weight:700}
+.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(rgba(12,12,12,0),var(--bg));pointer-events:none;z-index:2}
+.deck{flex:1;min-height:0;position:relative;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{min-height:100%;scroll-snap-align:start;padding:22px 18px 34px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;overflow:clip}
+.s+.s{border-top:1px solid #161616}
+.s.rel{--a:var(--rel);--at:var(--relt)}.s.rec{--a:var(--rec);--at:var(--rect)}.s.eod{--a:var(--eod);--at:var(--eodt)}
+.in{max-width:480px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.tag{align-self:flex-start;background:var(--gold);color:#0B0B0C;border-radius:999px;padding:5px 13px;font:700 13px/1.3 "IBM Plex Sans",sans-serif}
+h1{margin:0;font-size:40px;line-height:1.02;font-weight:900;text-wrap:balance}
+h1 span{background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0;font-size:27px;line-height:1.12;font-weight:800;text-wrap:balance}
+p{margin:0;font-size:15px;color:var(--mut)}p b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.lbl{font:700 13px/1.4 "IBM Plex Sans",sans-serif;color:var(--a,var(--mut));display:flex;justify-content:space-between;gap:8px}
+.lbl .ct{color:var(--mut);font-weight:600}.lbl .ct.done{color:#34D399}
+.row{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45}
+.n{flex:0 0 26px;height:26px;border-radius:13px;background:var(--at,#222);color:var(--a,#fff);font:700 13px/26px "IBM Plex Sans",sans-serif;text-align:center}
+.tick{width:100%;background:none;border:0;text-align:left;padding:8px 2px;min-height:44px;color:var(--ink);align-items:center}
+.tick+.tick{border-top:1px solid #222}
+.card:has(.tick){gap:2px}
+.ck{flex:0 0 24px;height:24px;border:2px solid var(--a,#F5B800);border-radius:7px;display:grid;place-items:center;transition:background .15s}
+.ck::after{content:"";width:10px;height:5px;border:solid #000;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.tick[aria-pressed=true] .ck{background:var(--a,#F5B800)}.tick[aria-pressed=true] .ck::after{opacity:1}
+.tick[aria-pressed=true]>span:last-child{color:var(--mut)}
+.dg{font-size:11px;font-weight:700;color:#CCC;background:#262626;border-radius:6px;padding:2px 6px;margin-left:4px;white-space:nowrap}
+.dark{background:linear-gradient(#141414,#141414) padding-box,var(--gr) border-box;border:2px solid transparent;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;color:#fff}
+.dark .n{background:var(--gr);color:#000;flex-basis:28px;height:28px;line-height:28px}.dark .lbl{color:#F5B800}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;gap:14px;align-items:center;font-size:17px;font-weight:600;line-height:1.35}
+.q .n{flex-basis:40px;height:40px;border-radius:12px;background:var(--a);color:#000;font:800 18px/40px Archivo,sans-serif}
+.note{border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45}
+.warn{background:var(--wbg);color:var(--wfg)}.stop{background:var(--sbg);color:var(--sfg)}
+.fx{background:var(--gr);color:#000;border-radius:18px;padding:18px;text-align:center}
+.fx .gk{font-size:20px;font-weight:800;line-height:1.25;margin-top:4px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st{background:#1E1E1E;border-radius:12px;padding:10px 4px}.st .gk{font-size:24px;font-weight:800}.st div:last-child{font-size:12px;color:var(--mut)}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.ch b{font-size:16px}.ch div{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+.dmg{background:var(--sbg);border:2px solid var(--sbd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;color:var(--sfg)}
+.dmg .n{background:#ED2224;color:#fff;flex-basis:24px;height:24px;line-height:24px;font-size:12px}
+.dmg .box{background:#0E0E0E;color:#fff;border-radius:12px;padding:12px;font-size:15px;line-height:1.45}
+.ok{background:var(--gbg);border:2px solid var(--gbd);border-radius:16px;padding:16px;color:var(--gfg);font-size:15px;line-height:1.5}
+.hd{font-size:18px;font-weight:800}
+.tl{display:flex;gap:14px}.tl .d{display:flex;flex-direction:column;align-items:center}.tl .d i{width:14px;height:14px;border-radius:7px;margin-top:4px;background:#fff}
+.tl .d u{flex:1;width:2px;background:#2E2E2E}.tl .t{padding-bottom:16px}.tl small{font-size:12px;font-weight:700;color:var(--mut)}
+.tl strong{display:block;font-size:16px;margin-top:2px}.tl em{display:block;font-style:normal;font-size:14px;color:var(--mut)}
+pre{margin:0;background:#151515;border:1px solid #2A2A2A;color:#EEE;border-radius:16px;padding:16px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.copy{align-self:flex-start;height:46px;padding:0 20px;border-radius:6px;border:0;background:var(--gr);color:#000;font-weight:800}
+.ill{display:block;width:100%;height:auto}
+.ill .bd{fill:#1C1C1C;stroke:#EDEDED;stroke-width:2;stroke-linejoin:round}
+.ill .gl{fill:#2B3B52;stroke:#EDEDED;stroke-width:1.5;stroke-linejoin:round}
+.ill .tr,.ill .sea{fill:#050505;stroke:#6A6A6A;stroke-width:1.5}.ill .rim{fill:#2A2A2A;stroke:#9A9A9A;stroke-width:2}
+.ill .td{fill:none;stroke:#555;stroke-width:3;stroke-dasharray:3 7}
+.ill .ye{fill:#FCD34D;stroke:#111;stroke-width:1.5}.ill .rd{fill:#ED2224;stroke:#111;stroke-width:1.5}
+.ill .hl{fill:#F5B800;fill-opacity:.6;stroke:#F5B800;stroke-width:2}.ill .hl2{fill:#F5B800;fill-opacity:.28;stroke:#F5B800;stroke-width:2}
+.ill .dm{fill:none;stroke:#FF4040;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ill .ln{fill:none;stroke:#555;stroke-width:1.5;stroke-dasharray:5 6}.ill .li{fill:none;stroke:#BDBDBD;stroke-width:1.4}
+.ill .st{fill:none;stroke:#BDBDBD;stroke-width:6;stroke-linecap:round}.ill .ar{fill:none;stroke:#F5B800;stroke-width:3}
+.ill .pt circle{fill:#F5B800;stroke:#151515;stroke-width:3;transition:fill .2s}
+.ill .pt text{fill:#000;font:800 12px "IBM Plex Sans",sans-serif;text-anchor:middle;dominant-baseline:central}
+.ill .pt.on circle{fill:#fff;stroke:#F5B800;stroke-width:4}
+.ill .tx{fill:#EDEDED;font:600 10px "IBM Plex Sans",sans-serif;text-anchor:middle}
+.pv{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#111;border:1px solid var(--line);aspect-ratio:4/3}
+.pv>img{display:block;width:100%;height:100%;object-fit:cover}
+.pvc{position:absolute;left:8px;right:94px;bottom:8px;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.8);color:#fff;border-radius:12px;padding:7px 10px;font-size:13.5px;line-height:1.3}
+.pvc i{flex:0 0 24px;height:24px;border-radius:12px;background:#F5B800;color:#000;font:800 12px/24px "IBM Plex Sans",sans-serif;text-align:center;font-style:normal}
+.mini{position:absolute;right:8px;bottom:8px;width:78px;background:rgba(0,0,0,.8);border-radius:12px;padding:4px}
+.mini svg{display:block;width:100%;height:auto}.mini .pt{cursor:pointer}
+.dm{position:absolute;aspect-ratio:1;border:3px solid #F5B800;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(0,0,0,.45);animation:dmp 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes dmp{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.dml{position:absolute;left:8px;top:8px;right:8px;width:max-content;max-width:calc(100% - 16px);background:#F5B800;color:#000;font:700 12.5px/1.3 "IBM Plex Sans",sans-serif;padding:5px 9px;border-radius:8px}
+.leg.nums{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.leg.nums button{justify-content:center;padding:4px 0;min-height:44px}
+.leg.nums span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.leg.nums.n10{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mini.wide{width:112px}
+.pv[data-cyc] .pvc{right:128px}
+.leg.nums i{flex:0 0 28px;height:28px;border-radius:14px;font-size:13px;line-height:28px}
+.shot>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#111}
+.shot.wide{grid-column:1/-1}.shot.wide>img{aspect-ratio:auto}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ph{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.ph .iw{position:relative}.ph img{display:block;width:100%;height:auto}
+.ph figcaption{padding:8px 10px;font-size:13px;line-height:1.35;color:var(--mut)}.ph figcaption b{color:#fff}
+.ph .n2{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:#F5B800;color:#000;font:800 11px/20px "IBM Plex Sans",sans-serif;text-align:center;margin-right:4px}
+.okb{position:absolute;top:8px;left:8px;z-index:1;background:#34D399;color:#000;font:800 12px/1 "IBM Plex Sans",sans-serif;padding:5px 8px;border-radius:6px;letter-spacing:.5px}
+@media (prefers-reduced-motion:reduce){.dm{animation:none}}
+.prz .pzg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pzg div{background:#1B1B1B;border:1px solid #333;border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.pzg b{font:800 22px/1 Archivo,sans-serif}.pzg span{font-size:11.5px;color:var(--mut)}.pzg em{font-style:normal;font-weight:800;color:#F5B800;font-size:15px}
+.pzg .top{border-color:#F5B800;background:rgba(245,184,0,.14)}
+.crit{display:inline-block;background:#ED2224;color:#fff;font:800 10.5px/1 "IBM Plex Sans",sans-serif;padding:4px 6px;border-radius:5px;letter-spacing:.4px}
+.qcat{font:700 11.5px/1 "IBM Plex Sans",sans-serif;color:#F5B800;text-transform:uppercase;letter-spacing:.5px}
+.dqh{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.dqbar{position:sticky;top:0;z-index:3;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#0A0A0A;border:1px solid #F5B800;border-radius:12px;padding:8px 12px;font-size:13.5px}
+.dqbar .prac{background:#333;border-radius:6px;padding:2px 6px;font-size:11.5px}
+.dqlist{display:flex;flex-direction:column;gap:12px}
+.bk{align-self:flex-start;background:none;border:1px solid #444;color:#F5B800;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;min-height:36px}
+.lnk{align-self:center;background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;min-height:36px}
+.dqres{display:flex;flex-direction:column;gap:12px}
+.dqbig{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px;border:2px solid #34D399;background:rgba(52,211,153,.1)}
+.dqbig.no{border-color:#ED2224;background:rgba(237,34,36,.1)}
+.dqbig .n{font:800 44px/1 Archivo,sans-serif;flex:none;height:auto;background:none;color:#fff;line-height:1;white-space:nowrap}.dqbig .n small{font-size:18px;color:var(--mut)}
+.dqbig>div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px}.dqbig>div:nth-child(2) span{font-size:12.5px;color:var(--mut)}
+.dqbig .pz{text-align:center;font:800 24px/1 Archivo,sans-serif;color:#F5B800;display:flex;flex-direction:column;gap:3px}.dqbig .pz small{font:600 11px "IBM Plex Sans",sans-serif;color:var(--mut)}
+.cb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.cb i{height:8px;background:#222;border-radius:4px;overflow:hidden}.cb i b{display:block;height:100%;background:#ED2224}.cb i b.f{background:#34D399}.cb em{font-style:normal;font-weight:700;text-align:right}
+.ms{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid #222;font-size:13.5px}.ms span{color:#86EFAC}
+.hs{display:flex;gap:6px;flex-wrap:wrap}.hs span{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:5px;border-radius:10px;font-size:11px;color:var(--mut);border:1px solid #333}.hs b{font-size:16px;color:#fff}.hs .p{border-color:#34D399}.hs .f{border-color:#ED2224}
+.rep{white-space:pre-wrap;background:#111;border:1px solid #333;border-radius:12px;padding:10px;font:12.5px/1.45 "IBM Plex Mono",monospace;margin:0;max-height:220px;overflow:auto}
+.copy.ghost{background:#1B1B1B;color:#fff;border:1px solid #444}
+.mgr summary{cursor:pointer;font-weight:700;font-size:14px}.mgr[open]{gap:10px}
+.mgr textarea{width:100%;background:#1B1B1B;color:#fff;border:1.5px solid #333;border-radius:10px;padding:8px;font:13px "IBM Plex Mono",monospace}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.shot b{font-size:14px;line-height:1.25}.shot div{font-size:13px;color:var(--mut);line-height:1.35}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.leg button{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid #2A2A2A;border-radius:12px;padding:8px;text-align:left;font-size:13.5px;line-height:1.3;min-height:44px}
+.leg button.on{border-color:#F5B800;background:rgba(245,184,0,.14)}
+.leg i{flex:0 0 24px;height:24px;border-radius:12px;background:var(--gr);color:#000;font:800 11px/24px "IBM Plex Sans",sans-serif;text-align:center;font-style:normal}
+.tapnote{font-size:13px;color:var(--mut);text-align:center}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.qz>b{font-size:16px;line-height:1.35}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opts:has(>button:nth-child(3)){grid-template-columns:1fr}.opts:has(>button:nth-child(3)) button{min-height:46px;text-align:left;padding:8px 14px}
+.opts button{min-height:48px;border-radius:12px;border:1.5px solid #333;background:#1B1B1B;font-weight:600;font-size:14px;padding:8px;line-height:1.25}
+.opts button:disabled{cursor:default;color:#fff}.opts button:disabled:not(.right):not(.wrong){opacity:.45}
+.opts button.right{border-color:#34D399;background:rgba(52,211,153,.16)}.opts button.wrong{border-color:#ED2224;background:rgba(237,34,36,.16)}
+.fb{font-size:14px;line-height:1.4}.fb:empty{display:none}.fb.ok2{color:#86EFAC}.fb.no{color:#FCA5A5}
+.score{align-self:flex-start;background:var(--gr);color:#000;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.sw{position:absolute;left:0;right:0;bottom:-10px;width:100%;height:170px;pointer-events:none;opacity:.55;z-index:0}
+.sheet{display:flex;flex-direction:column;gap:8px}
+.zm{background:#fff;border-radius:8px;overflow:hidden;border:2px solid var(--gold)}
+.zv{height:0;background:#fff url(img/sheet.jpg) no-repeat;transition:height .25s}
+.zt{background:var(--card);padding:9px 12px;font-size:14px;line-height:1.4;color:#fff;display:flex;flex-direction:column;gap:2px}
+.zt b{color:#F5B800;font-size:15px}
+.shp{position:relative;border-radius:12px;overflow:hidden;background:#fff}
+.shp img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #0B0B0C;background:#F5B800;color:#0B0B0C;font:800 14px/1 Archivo,sans-serif;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
+.pin::before{content:"";position:absolute;inset:-10px}
+.pin.seen{background:#111;color:#F5B800;border-color:#F5B800}
+.pin.on{background:#0B0B0C;color:#F5B800;border-color:#F5B800;animation:pp 1.2s ease-in-out infinite;z-index:2}
+@keyframes pp{50%{box-shadow:0 0 0 8px rgba(245,184,0,.5)}}
+.shc{font-size:13px;color:var(--mut);text-align:right}.shc b{color:#fff}.shc.done b{color:#22C55E}
+.audit{display:flex;flex-direction:column;gap:10px}
+.seg{position:sticky;top:8px;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.55);display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#141414;border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{min-height:44px;border-radius:8px;border:0;background:none;color:var(--mut);font-weight:700;font-size:14px}
+.seg button.on{background:var(--gr);color:#000}
+.pl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.pl input::placeholder{text-transform:none;color:#777}.pl input{flex:1;min-width:0;min-height:42px;border-radius:10px;border:1.5px solid #333;background:#1B1B1B;color:#fff;font:600 16px "IBM Plex Sans",sans-serif;padding:0 12px;text-transform:uppercase}
+.al{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 12px 10px}
+.ag{font:700 13px/1.4 "IBM Plex Sans",sans-serif;color:var(--gold);padding:12px 0 4px}
+.ar{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #222;font-size:14px;line-height:1.35}
+.ag+.ar{border-top:0}.ar span{flex:1}.ar span b{color:#fff}
+.ar button{flex:0 0 44px;height:40px;border-radius:10px;border:1.5px solid #333;background:#1B1B1B;color:var(--mut);font-size:18px;font-weight:800;padding:0}
+.ar.y .yb{background:rgba(52,211,153,.18);border-color:#34D399;color:#34D399}
+.ar.n .nb{background:rgba(237,34,36,.2);border-color:#ED2224;color:#FCA5A5}.ar.n span{color:#FCA5A5}
+.ares{position:sticky;bottom:12px;z-index:3;display:flex;gap:12px;align-items:center;background:#101010;border:1.5px solid var(--gold);border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.ares:has(.ast.no){border-color:#ED2224}.ares:has(.ast.ok){border-color:#34D399}
+.asc{display:flex;flex-direction:column;align-items:center;min-width:96px;white-space:nowrap}.asc b{font:800 28px/1.1 Archivo,sans-serif}.asc span{font-size:12px;color:var(--mut)}
+.ast{font-size:14px;line-height:1.4;color:var(--mut)}.ast.ok{color:#86EFAC}.ast.no{color:#FCA5A5}.ast b{color:inherit}
+.abtn{display:flex;gap:8px;flex-wrap:wrap}.abtn .copy{flex:1;white-space:nowrap;padding:0 14px}
+a.copy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.snd p{margin:0 0 10px;font-size:14.5px}
+.seg{display:flex;gap:4px;background:#161616;border:1px solid #333;border-radius:12px;padding:4px}.seg button{flex:1;height:40px;border:0;border-radius:9px;background:none;color:#CCC;font-weight:600;font-size:13.5px}.seg button.on{background:var(--gr);color:#000;font-weight:800}
+#rkv,#autab{position:static;box-shadow:none}
+.rkl{display:flex;flex-direction:column;gap:8px}.rk{border:1px solid #2c2c2c;background:#141414;border-radius:14px;overflow:hidden}.rk>button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;background:none;color:inherit;text-align:left}
+.rk .rn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#262626;font:800 15px Archivo,sans-serif}.rk.rkg1 .rn{background:#F5B800;color:#000}.rk.rkg2 .rn{background:#C9CED6;color:#000}.rk.rkg3 .rn{background:#C98A4B;color:#000}
+.rk .nm{flex:1;display:flex;flex-direction:column;gap:2px}.rk .nm b{font-size:15.5px}.rk .nm span{font-size:12.5px;color:var(--mut)}.rk .me{display:inline-block;margin-left:6px;background:#F5B800;color:#000;font:800 10.5px/1 "IBM Plex Sans",sans-serif;padding:3px 6px;border-radius:5px;vertical-align:2px}
+.rk .sc{flex:none;text-align:right;font:800 22px/1 Archivo,sans-serif}.rk .sc small{display:block;font:600 11px "IBM Plex Sans",sans-serif;color:var(--mut);margin-top:3px}.rk.you{border-color:#F5B800}
+.rk ul{list-style:none;margin:0;padding:0 12px 12px 58px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#CFCFCF}.rk ul li{display:flex;justify-content:space-between;gap:8px}.rk ul li.f{color:#ff8a8a}
+.rke{border:1px dashed #444;border-radius:14px;padding:16px;color:var(--mut);font-size:14px}
+.rkx{margin:0;padding-left:20px}.rkx li{margin:6px 0;font-size:13.5px}.rkx li b{color:#F5B800}
+.rko{display:flex;flex-direction:column;gap:6px;margin-top:10px}.rko div{font-size:13.5px;padding:8px 10px;border-radius:9px;background:#151515;border:1px solid #2c2c2c}.rko .ok{border-color:#34D399}.rko .bad{border-color:#ED2224;color:#ff9b9b}.rko .dup{border-color:#555;color:var(--mut)}.snd .tapnote{margin:10px 0 0}.snd .ml{color:#F5B800;overflow-wrap:anywhere}.recd{margin-top:10px}.recd summary{cursor:pointer;color:#F5B800;font-weight:700;font-size:14px;padding:6px 0}.recd .rep{margin-top:6px;max-height:320px}
+.hunt{display:flex;flex-direction:column;gap:8px}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.hbar small{flex:1;font-size:12px;text-align:right}.hbar b{color:#fff}.hbar b.done{color:#34D399}
+.hzm{min-height:36px;border-radius:999px;border:1.5px solid #333;background:#1B1B1B;color:#fff;font-weight:700;font-size:13px;padding:0 14px}
+.hv{overflow:auto;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch;max-height:62vh}
+.hi{position:relative;width:220%}.hv.fit .hi{width:100%}
+.hi img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.hz{position:absolute;border:3px solid #ED2224;border-radius:8px;background:rgba(237,34,36,.12);opacity:0;pointer-events:none;transition:opacity .25s}
+.hz.on{opacity:1}.hz.rv{border-style:dashed}
+.hz em{position:absolute;top:-12px;left:-12px;width:24px;height:24px;border-radius:50%;background:#ED2224;color:#fff;font:800 13px/24px "IBM Plex Sans",sans-serif;text-align:center;font-style:normal}
+.miss{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;color:#ED2224;font:900 24px/26px "IBM Plex Sans",sans-serif;text-align:center;pointer-events:none;animation:mf .8s forwards}
+@keyframes mf{to{opacity:0;transform:scale(1.6)}}
+.hl{margin:0;padding:0 0 0 0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.hl li{background:var(--card);border:1px solid var(--line);border-left:3px solid #ED2224;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.4}
+.hl li b{color:#fff}
+.qf{margin:0;position:relative}.qf figcaption{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.qi{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.qa{display:block;width:100%;height:auto;border-radius:8px;border:2px solid #34D399;margin-top:4px}
+.score.fail{background:#ED2224;color:#fff}
+.ex{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px}.ex::-webkit-scrollbar{display:none}
+.ex figure{flex:0 0 82%;margin:0;scroll-snap-align:start;background:var(--card);border:2px solid #ED2224;border-radius:14px;overflow:hidden;position:relative}
+.ex img{display:block;width:100%;height:auto;aspect-ratio:auto}
+.ex figcaption{padding:8px 12px;font-size:14px;line-height:1.35;color:#fff}
+.mali{position:absolute;top:8px;left:8px;background:#ED2224;color:#fff;font:800 12px/1 "IBM Plex Sans",sans-serif;padding:5px 8px;border-radius:6px;letter-spacing:.5px}
+.swipex{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between}
+.nv{flex:none;background:var(--wbg);color:var(--wfg);padding:10px 16px;font-size:14px;line-height:1.4}.nv[hidden]{display:none}
+.nv a{display:inline-flex;align-items:center;min-height:36px;margin-left:8px;padding:0 12px;border-radius:10px;background:var(--gr);color:#000;font-weight:800;text-decoration:none}
+.cap{flex:none;background:#000;border-top:1px solid #1D1D1D;padding:8px 16px 4px;min-height:52px;display:flex;align-items:center}
+.cap p{max-width:520px;margin:0 auto;width:100%;font-size:14.5px;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff;font-weight:500}
+.cap p:empty::before{content:"↑ Swipe up para sa susunod · Play para sa voice-over";color:var(--mut);font-weight:400}
+.ctl{flex:none;background:#000;padding:2px 12px max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+.ctl .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ib{width:44px;height:44px;border-radius:22px;border:1px solid #2A2A2A;background:#151515;color:#fff;display:grid;place-items:center}
+.ib.off{opacity:.4}.ib.main{width:56px;height:56px;border-radius:28px;border:0;background:var(--gr);color:#000}
+.grp{display:flex;gap:8px;align-items:center}
+.cnt{font-size:13px;color:var(--mut);min-width:44px;text-align:center}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.8);border:1px solid #3A3A3A;color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.hint[hidden]{display:none}.hint svg{color:#F5B800}
+.ov{position:absolute;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center;z-index:5;overflow:hidden}
+.ov[hidden]{display:none}.ov>*{position:relative;z-index:1}.ov .sw{position:absolute;z-index:0;opacity:.8;height:220px}
+.ov h2{font-size:30px}.ovk{margin:0 0 -10px;color:var(--gold)!important;font-weight:700;font-size:15px}.ov p{color:#CFCFCF;max-width:320px}
+.big{width:112px;height:112px;border-radius:56px;border:0;background:var(--gr);color:#000;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(245,184,0,.15)}
+.ln{background:none;border:0;color:#F5B800;text-decoration:underline;font-size:15px;min-height:44px}
+@media (prefers-reduced-motion:no-preference){.big{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 22px rgba(245,184,0,.06)}}
+.hint{animation:bob 1.4s ease-in-out infinite}@keyframes bob{50%{transform:translate(-50%,-6px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5B800"/></marker>
+<linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#8F6A00"/><stop offset="1" stop-color="#F5B800"/></linearGradient>
+</defs></svg>
+<div class="app">
+<header class="top"><div class="wrap">
+<div class="brand"><div class="logo"><span class="lm" aria-hidden="true"><svg width="26" height="26" viewBox="20 40 472 432"><g transform="translate(276 256) skewX(-12) translate(-256 -256)"><g fill="#0B0B0C"><rect x="80" y="126" width="98" height="46" rx="23"/><rect x="40" y="233" width="138" height="46" rx="23"/><rect x="104" y="340" width="74" height="46" rx="23"/><rect x="204" y="104" width="62" height="304" rx="12"/><path d="M204 104 L318 104 A104 104 0 0 1 318 312 L204 312 Z"/><path d="M292 290 L360 290 L446 388 C455 398 449 408 436 408 L390 408 C381 408 374 404 369 397 L286 302 Z"/></g><circle cx="318" cy="208" r="58" fill="#F5B800"/><circle cx="318" cy="208" r="24" fill="#0B0B0C"/></g></svg></span><span class="lt">Easy<b>Ride</b><small>Car &amp; Moto Rental</small></span></div><small id="cnt2">1 / 26</small></div>
+<div class="bars" id="bars" aria-hidden="true"></div>
+<nav class="chips" id="chips" aria-label="Mga bahagi"></nav>
+</div></header>
+
+<div class="stage">
+<main class="deck" id="deck" tabindex="0" aria-label="Slides, swipe up para sa susunod">
+
+<section class="s"><svg class="sw" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 118 C90 58 170 150 260 92 S360 38 400 66 L400 170 L0 170Z" fill="url(#gw)"/><path d="M0 142 C100 92 185 166 272 122 S372 84 400 104 L400 170 L0 170Z" fill="#0A0A0A" opacity=".8"/></svg><div class="in">
+<div class="tag">EasyRide Unit Handler</div>
+<h1>Release &amp; Receiving <span>Operation</span></h1>
+<p>Ang buong proseso araw-araw, in order: <b>Release → Receive → Report</b>.</p>
+<div class="dark"><div class="lbl">3 golden rules</div>
+<div class="row"><span class="n">1</span><div><b>Walang picture, walang patunay.</b> Video at photos lagi, release man o receive.</div></div>
+<div class="row"><span class="n">2</span><div><b>Malinis bago i-release.</b> 1 oras na hugas kada sasakyan.</div></div>
+<div class="row"><span class="n">3</span><div><b>May damage? Hold ang ID.</b> Report agad, coordinate sa Reservation.</div></div>
+</div></div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Step 1</div>
+<h2>Hingin sa Reservation ang full details</h2>
+<p>Gabi pa lang o maaga sa umaga, bago ang release.</p>
+<div class="card"><div class="lbl">Checklist</div>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Pangalan at contact</b> ng client</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Sasakyan na naka-assign</b> (unit at plate #)</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Magkano ang balance</b> na babayaran sa release</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>IDs</b> na iiwan ng client</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Oras at lugar</b> ng release <span class="dg">DAGDAG</span></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Return date at oras</b> <span class="dg">DAGDAG</span></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Add-ons</b> (helmet, atbp.) <span class="dg">DAGDAG</span></span></button>
+</div></div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Step 2</div>
+<h2>Hugas muna bago i-release</h2>
+<p>Lahat ng ire-release, dapat malinis na. Mag-advance ng <b>1 oras kada sasakyan</b>.</p>
+<div class="fx"><div class="lbl" style="color:#000;opacity:.65;justify-content:center">FORMULA</div><div class="gk">Simula ng hugas = Oras ng release − (bilang ng sasakyan × 1 oras)</div></div>
+<div class="card"><div class="lbl" style="color:var(--mut)">Halimbawa</div>
+<div class="g3"><div class="st"><div class="gk">4</div><div>sasakyan</div></div><div class="st"><div class="gk">4 hrs</div><div>na hugas</div></div><div class="st"><div class="gk">1 PM</div><div>release</div></div></div>
+<div class="row">Kaya dapat <b>&nbsp;nagsisimula na ng 9:00 AM.</b></div>
+</div>
+<div class="card"><div class="lbl" style="color:var(--mut)">Malinis na ba?</div><div class="row">Labas at gulong · Loob at upuan · Walang basura · Walang amoy · Salamin at mirrors</div></div>
+</div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Kung sa airport</div>
+<h2>Airport pick-up</h2>
+<div class="fx" style="padding:12px 16px"><div class="gk" style="margin:0;font-size:18px">Nasa airport ka na 1 oras bago. Palaging advance.</div></div>
+<div class="card"><div class="lbl">Terminal 1 at Terminal 2</div>
+<svg class="ill" viewBox="0 0 320 190" role="img" aria-label="Drawing ng Terminal 1 at 2: mula sa parking area, sunduin ang client sa Bay 4, tapos bumalik sa parking area para mag-inspect at mag-release.">
+<rect x="6" y="6" width="308" height="34" rx="6" fill="#1C1C1C" stroke="#EDEDED" stroke-width="1.5"/>
+<text class="tx" x="160" y="23" style="font-size:11px;font-weight:800;dominant-baseline:central">TERMINAL 1 / 2 · ARRIVAL</text>
+<rect x="6" y="40" width="308" height="26" fill="#262626"/>
+<rect x="12" y="45" width="58" height="17" rx="4" fill="#333"/><text x="41" y="54" class="tx" style="fill:#BBB;font-weight:800;dominant-baseline:central">BAY 2</text><rect x="80" y="45" width="58" height="17" rx="4" fill="#333"/><text x="109" y="54" class="tx" style="fill:#BBB;font-weight:800;dominant-baseline:central">BAY 3</text><rect x="148" y="45" width="58" height="17" rx="4" fill="url(#gw)"/><text x="177" y="54" class="tx" style="fill:#000;font-weight:800;dominant-baseline:central">BAY 4</text><rect x="252" y="45" width="58" height="17" rx="4" fill="#333"/><text x="281" y="54" class="tx" style="fill:#BBB;font-weight:800;dominant-baseline:central">BAY 5</text>
+<circle cx="224" cy="44" r="4" fill="#fff"/><path d="M218 61 Q218 50 224 50 Q230 50 230 61 Z" fill="#fff"/><rect x="232" y="52" width="7" height="9" rx="1.5" fill="#F5B800"/>
+<rect x="6" y="66" width="308" height="44" fill="#0E0E0E"/>
+<path d="M6 88 H314" stroke="#444" stroke-width="2" stroke-dasharray="10 8"/>
+<rect x="6" y="120" width="204" height="64" rx="8" fill="#151515" stroke="#555" stroke-dasharray="5 5"/>
+<rect x="14" y="128" width="20" height="20" rx="4" fill="#2563EB"/><text x="24" y="138" style="fill:#fff;font:900 14px 'IBM Plex Sans',sans-serif;text-anchor:middle;dominant-baseline:central">P</text><text class="tx" x="40" y="138" style="text-anchor:start;font-weight:800;dominant-baseline:central">PARKING AREA</text>
+<path d="M112 152 v30 M144 152 v30 M176 152 v30" stroke="#444" stroke-width="1.5"/>
+<rect x="118" y="154" width="20" height="26" rx="6" fill="#1C1C1C" stroke="#F5B800" stroke-width="2"/>
+<path class="ar" d="M128 152 C128 118 168 104 176 74" marker-end="url(#ah)"/>
+<path d="M190 74 C206 100 196 130 150 140" fill="none" stroke="#ED2224" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<g class="pt"><circle cx="148" cy="110" r="10"/><text x="148" y="110">1</text></g><g class="pt"><circle cx="206" cy="108" r="10"/><text x="206" y="108">2</text></g>
+<text class="tx" x="220" y="134" style="text-anchor:start;font-weight:700">1 Sunduin sa Bay 4</text>
+<text class="tx" x="220" y="152" style="text-anchor:start;font-weight:700">2 Balik sa parking</text>
+<text class="tx" x="220" y="170" style="text-anchor:start;font-weight:700;fill:#F5B800">Dito mag-inspect</text>
+</svg>
+<div class="row"><span class="n">1</span><div>Mag-park muna sa <b>parking area</b>, hintayin ang client</div></div>
+<div class="row"><span class="n">2</span><div>Paglabas ng client, sunduin sa <b>Bay 4</b></div></div>
+<div class="row"><span class="n">3</span><div>Bumalik at mag-park sa <b>parking area</b></div></div>
+<div class="row"><span class="n">4</span><div>Doon <b>mag-inspect at mag-release</b></div></div>
+</div>
+<p class="tapnote" style="margin-top:-6px">Drawing lang ito, hindi totoong litrato.</p>
+<div class="card"><div class="lbl">Terminal 3</div>
+<svg class="ill" viewBox="0 0 320 172" role="img" aria-label="Drawing ng Terminal 3: mag-park sa covered parking, maglakad papunta sa arrival area para sunduin ang client, tapos bumalik sa parking para mag-inspect.">
+<rect x="6" y="6" width="308" height="72" rx="6" fill="#1C1C1C" stroke="#EDEDED" stroke-width="1.5"/>
+<text class="tx" x="16" y="22" style="text-anchor:start;font-size:11px;font-weight:800;dominant-baseline:central">TERMINAL 3</text>
+<rect x="168" y="28" width="138" height="42" rx="6" fill="#2A2A2A" stroke="#F5B800" stroke-width="1.5"/>
+<text class="tx" x="206" y="49" style="font-weight:800;dominant-baseline:central">ARRIVAL</text>
+<circle cx="262" cy="38" r="4" fill="#fff"/><path d="M256 55 Q256 44 262 44 Q268 44 268 55 Z" fill="#fff"/><rect x="270" y="46" width="7" height="9" rx="1.5" fill="#F5B800"/>
+<rect x="6" y="100" width="170" height="66" rx="8" fill="#151515" stroke="#555"/>
+<rect x="6" y="100" width="170" height="14" rx="6" fill="#333"/>
+<path d="M18 114 l10 -14 M38 114 l10 -14 M58 114 l10 -14 M78 114 l10 -14 M98 114 l10 -14 M118 114 l10 -14 M138 114 l10 -14 M158 114 l10 -14" stroke="#555" stroke-width="2"/>
+<rect x="14" y="124" width="20" height="20" rx="4" fill="#2563EB"/><text x="24" y="134" style="fill:#fff;font:900 14px 'IBM Plex Sans',sans-serif;text-anchor:middle;dominant-baseline:central">P</text><text class="tx" x="40" y="134" style="text-anchor:start;font-weight:800;dominant-baseline:central">COVERED PARKING</text>
+<rect x="24" y="148" width="34" height="14" rx="5" fill="#1C1C1C" stroke="#F5B800" stroke-width="2"/>
+<path d="M150 150 C214 146 236 110 236 74" fill="none" stroke="#F5B800" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<g stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"><circle cx="206" cy="112" r="3.5" fill="#fff" stroke="none"/><path d="M206 116 L204 126 M204 126 L200 134 M204 126 L209 133 M205 119 L200 123 M205 119 L210 122"/></g>
+<text class="tx" x="250" y="132" style="text-anchor:start;font-weight:700">Lakad lang,</text>
+<text class="tx" x="250" y="148" style="text-anchor:start;font-weight:700">walang dalang</text>
+<text class="tx" x="250" y="164" style="text-anchor:start;font-weight:700">sasakyan</text>
+</svg>
+<div class="row"><span class="n">1</span><div>Mag-park sa <b>covered parking area</b></div></div>
+<div class="row"><span class="n">2</span><div><b>Maglakad</b> papunta sa <b>arrival area</b> para sunduin ang client (walang dalang sasakyan)</div></div>
+<div class="row"><span class="n">3</span><div>Bumalik sa parking area, saka <b>mag-inspect at mag-release</b></div></div>
+</div>
+</div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Step 3</div>
+<h2>I-inspect: 360 video sa 8 puwesto</h2>
+<p>Magsimula sa harap, umikot pa-clockwise.</p>
+<figure class="pv"><img src="img/c1.jpg" alt="Harap ng sasakyan: bumper, grille at plate" width="960" height="720"><i class="dm" hidden></i><span class="dml" hidden>May existing na gasgas: kunan ng close-up</span><figcaption class="pvc"><i>1</i><span>Harap: bumper, grille, plate</span></figcaption><div class="mini"><svg class="ill" viewBox="0 0 300 340" role="img" aria-label="Kotse mula sa itaas na may 8 numerong puwesto sa paligid: harap, harap-kanan, kanang gilid, likod-kanan, likod, likod-kaliwa, kaliwang gilid, harap-kaliwa">
+<ellipse class="ln" cx="150" cy="170" rx="122" ry="150"/>
+<path class="ar" d="M250 84 A122 150 0 0 1 268 131" marker-end="url(#ah)"/>
+<path class="ar" d="M50 256 A122 150 0 0 1 32 209" marker-end="url(#ah)"/>
+<rect class="tr" x="95" y="92" width="14" height="36" rx="4"/><rect class="tr" x="191" y="92" width="14" height="36" rx="4"/>
+<rect class="tr" x="95" y="212" width="14" height="36" rx="4"/><rect class="tr" x="191" y="212" width="14" height="36" rx="4"/>
+<rect class="bd" x="104" y="58" width="92" height="224" rx="38"/>
+<path class="gl" d="M116 118 L184 118 L176 150 L124 150 Z"/>
+<rect class="bd" x="124" y="152" width="52" height="66" rx="8"/>
+<path class="gl" d="M124 220 L176 220 L182 246 L118 246 Z"/>
+<path class="bd" d="M104 140 L91 135 L91 147 L104 149 Z"/><path class="bd" d="M196 140 L209 135 L209 147 L196 149 Z"/>
+<rect class="ye" x="112" y="64" width="22" height="9" rx="4"/><rect class="ye" x="166" y="64" width="22" height="9" rx="4"/>
+<rect class="rd" x="112" y="268" width="22" height="8" rx="4"/><rect class="rd" x="166" y="268" width="22" height="8" rx="4"/>
+<text class="tx" x="150" y="100">HARAP</text><text class="tx" x="150" y="262">LIKOD</text>
+<g class="pt"><circle cx="150" cy="20" r="15"/><text x="150" y="20">1</text></g>
+<g class="pt"><circle cx="236" cy="64" r="15"/><text x="236" y="64">2</text></g>
+<g class="pt"><circle cx="272" cy="170" r="15"/><text x="272" y="170">3</text></g>
+<g class="pt"><circle cx="236" cy="276" r="15"/><text x="236" y="276">4</text></g>
+<g class="pt"><circle cx="150" cy="320" r="15"/><text x="150" y="320">5</text></g>
+<g class="pt"><circle cx="64" cy="276" r="15"/><text x="64" y="276">6</text></g>
+<g class="pt"><circle cx="28" cy="170" r="15"/><text x="28" y="170">7</text></g>
+<g class="pt"><circle cx="64" cy="64" r="15"/><text x="64" y="64">8</text></g>
+</svg></div></figure>
+<p class="tapnote">Pindutin ang numero para makita ang totoong kuha.</p>
+<div class="leg nums">
+<button type="button" data-img="img/c1.jpg"><i>1</i><span>Harap: bumper, grille, plate</span></button>
+<button type="button" data-img="img/c2.jpg" data-dm="54.3,74,11"><i>2</i><span>Harap-kanan: kanto, headlight</span></button>
+<button type="button" data-img="img/c3.jpg"><i>3</i><span>Kanang gilid: pinto, mirror</span></button>
+<button type="button" data-img="img/c4.jpg" data-dm="21.7,60.6,14"><i>4</i><span>Likod-kanan: kanto, taillight</span></button>
+<button type="button" data-img="img/c5.jpg"><i>5</i><span>Likod: bumper, plate, trunk</span></button>
+<button type="button" data-img="img/c6.jpg"><i>6</i><span>Likod-kaliwa: kanto, taillight</span></button>
+<button type="button" data-img="img/c7.jpg"><i>7</i><span>Kaliwang gilid: pinto, mirror</span></button>
+<button type="button" data-img="img/c8.jpg"><i>8</i><span>Harap-kaliwa: kanto, headlight</span></button>
+</div>
+<div class="card"><div class="lbl">Kasama sa inspection</div>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Picture ng <b>fuel gauge</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Balance ng RFID: <b>Autosweep</b> at <b>Easytrip</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Photos ng lahat ng <b>existing na gasgas</b></span></button>
+</div>
+</div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Step 3 · Close-ups</div>
+<h2>Mga close-up na kukunan</h2>
+<div class="note warn"><b>Bawat damage = 2 photos:</b> malayo (kita kung nasaan) at malapit (kita ang damage). Maliwanag, lumapit, huwag mag-zoom.</div>
+<div class="pair"><figure class="ph"><div class="iw"><img src="img/c2.jpg" alt="Harap-kanan ng sasakyan, naka-bilog ang gasgas sa bumper" loading="lazy"><i class="dm" style="left:54.3%;top:74%;width:16%"></i></div><figcaption><span class="n2">1</span><b>Malayo:</b> kita kung nasaan</figcaption></figure><figure class="ph"><div class="iw"><img src="img/dmg-near.jpg" alt="Close-up ng gasgas sa front bumper" loading="lazy"></div><figcaption><span class="n2">2</span><b>Malapit:</b> kita ang gasgas</figcaption></figure></div>
+<div class="shots">
+<div class="shot"><img src="img/cu1.jpg" alt="Front bumper ng sasakyan" loading="lazy"><b>Front bumper: 3 section</b><div>Tig-isang close-up: kaliwa, gitna, kanan. Silipin din ang ilalim.</div></div>
+<div class="shot"><img src="img/cu2.jpg" alt="Windshield at hood" loading="lazy"><b>Windshield</b><div>May chip o crack? Kunan nang medyo patagilid para lumabas.</div></div>
+<div class="shot"><img src="img/cu3.jpg" alt="Headlight at hood" loading="lazy"><b>Headlights at hood</b><div>Basag na ilaw, gasgas o yupi sa hood.</div></div>
+<div class="shot"><img src="img/cu4.jpg" alt="Gulong at rim" loading="lazy"><b>Gulong at rim (×4)</b><div>Lahat ng 4: tread, sidewall, gasgas sa rim.</div></div>
+<div class="shot"><img src="img/cu5.jpg" alt="Pinto at side mirror" loading="lazy"><b>Gilid: pinto at side mirror</b><div>Bawat pinto at fender, kaliwa at kanan. Mirror: basag o gasgas.</div></div>
+<div class="shot"><img src="img/cu6.jpg" alt="Rear bumper, plate at taillights" loading="lazy"><b>Rear bumper at taillights</b><div>Kaliwa, gitna, kanan, plate at ilaw.</div></div>
+<div class="shot wide"><img src="img/dash-a.jpg" alt="Dashboard: odometer 105,779 sa display, fuel bars puno, at change-oil sticker na hindi odometer" loading="lazy"><b>Dashboard: odometer at fuel</b><div>Ang <b>ODO</b> sa display ang isusulat, hindi ang change-oil sticker. Puno ang bars = full tank.</div></div>
+<div class="shot"><img src="img/cu-rfid.jpg" alt="Autosweep RFID card" loading="lazy"><b>RFID: Autosweep at Easytrip</b><div>Kunan ang card o sticker, tapos i-check ang balance.</div></div>
+<div class="shot"><img src="img/cu8.jpg" alt="Upuan sa likod ng sasakyan" loading="lazy"><b>Loob: upuan, sahig, trunk</b><div>Mantsa, basura, amoy. Para alam kung may car wash charge.</div></div>
+</div>
+</div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Step 3 · Motor</div>
+<h2>Kung motor ang ire-release</h2>
+<figure class="pv" data-cyc="0" data-ms="800"><img src="img/m1.jpg" alt="Harap na gulong at fender ng motor" width="960" height="720"><i class="dm" hidden></i><span class="dml" hidden></span><figcaption class="pvc"><i>1</i><span>Harap na gulong at fender</span></figcaption><div class="mini wide"><svg class="ill" viewBox="0 0 320 200" role="img" aria-label="Motor na may 10 numerong bahagi na kukunan: gulong, ilaw, mirrors, panel, tangke, body, upuan, muffler, plate">
+<circle class="tr" cx="72" cy="146" r="40"/><circle class="rim" cx="72" cy="146" r="22"/>
+<circle class="tr" cx="252" cy="146" r="40"/><circle class="rim" cx="252" cy="146" r="22"/>
+<path class="st" d="M72 146 L150 128"/><path class="st" d="M252 146 L226 62"/>
+<path class="bd" d="M44 100 L104 94 L112 108 L56 114 Z"/>
+<rect class="rd" x="36" y="100" width="12" height="8" rx="3"/><rect class="bd" x="40" y="114" width="22" height="14" rx="2"/>
+<rect class="bd" x="128" y="108" width="62" height="36" rx="10"/>
+<rect class="bd" x="96" y="150" width="72" height="12" rx="6"/>
+<path class="bd" d="M112 96 Q122 72 160 70 L200 72 Q218 74 222 88 L206 108 L118 110 Z"/>
+<path class="sea" d="M70 97 Q100 82 150 84 L148 92 L72 103 Z"/>
+<path class="bd" d="M220 118 Q252 96 286 118 L280 123 Q252 105 226 123 Z"/>
+<ellipse class="ye" cx="244" cy="80" rx="11" ry="9"/>
+<path class="st" style="stroke-width:5" d="M220 56 L244 48"/><path class="li" style="stroke-width:3" d="M226 54 L214 32"/><ellipse class="bd" cx="212" cy="27" rx="9" ry="6"/>
+<rect class="bd" x="226" y="58" width="16" height="10" rx="3"/>
+<g class="pt"><circle cx="296" cy="176" r="13"/><text x="296" y="176">1</text></g>
+<g class="pt"><circle cx="276" cy="74" r="13"/><text x="276" y="74">2</text></g>
+<g class="pt"><circle cx="186" cy="24" r="13"/><text x="186" y="24">3</text></g>
+<g class="pt"><circle cx="262" cy="40" r="13"/><text x="262" y="40">4</text></g>
+<g class="pt"><circle cx="166" cy="52" r="13"/><text x="166" y="52">5</text></g>
+<g class="pt"><circle cx="210" cy="132" r="13"/><text x="210" y="132">6</text></g>
+<g class="pt"><circle cx="100" cy="68" r="13"/><text x="100" y="68">7</text></g>
+<g class="pt"><circle cx="134" cy="182" r="13"/><text x="134" y="182">8</text></g>
+<g class="pt"><circle cx="26" cy="176" r="13"/><text x="26" y="176">9</text></g>
+<g class="pt"><circle cx="18" cy="104" r="13"/><text x="18" y="104">10</text></g>
+</svg></div></figure>
+<p class="tapnote">Pindutin ang numero para makita ang totoong kuha.</p>
+<div class="leg nums n10">
+<button type="button" data-img="img/m1.jpg"><i>1</i><span>Harap na gulong at fender</span></button>
+<button type="button" data-img="img/m2.jpg"><i>2</i><span>Headlight at signal lights</span></button>
+<button type="button" data-img="img/m3.jpg"><i>3</i><span>Side mirrors at handle</span></button>
+<button type="button" data-img="img/m4.jpg"><i>4</i><span>Panel: fuel at odometer</span></button>
+<button type="button" data-img="img/m5.jpg"><i>5</i><span>Tangke</span></button>
+<button type="button" data-img="img/m6.jpg"><i>6</i><span>Body: kaliwa at kanan</span></button>
+<button type="button" data-img="img/m7.jpg"><i>7</i><span>Upuan</span></button>
+<button type="button" data-img="img/m8.jpg"><i>8</i><span>Muffler</span></button>
+<button type="button" data-img="img/m9.jpg"><i>9</i><span>Likod na gulong</span></button>
+<button type="button" data-img="img/m10.jpg"><i>10</i><span>Plate at tail light</span></button>
+</div>
+<div class="note warn"><b>Huwag kalimutan ang helmet:</b> kunan ang bawat helmet na kasama, loob at labas.</div>
+</div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Step 4</div>
+<h2>Papeles at bayad</h2>
+<div class="card"><div class="lbl">Checklist</div>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Papirmahan ang <b>contract</b> at <b>inspection sheet</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>I-collect ang <b>balance</b>: cash o GCash. <b>Bilangin ang cash</b> sa harap ng client</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Kunin ang <b>ID</b> ng client, isama sa inspection sheet</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Picture ng <b>client hawak ang inspection sheet</b>, kita ang <b>sasakyan at plate number</b></span></button>
+</div>
+<figure class="ph"><span class="okb">✓ TAMA</span><img src="img/client-a.jpg" alt="Client na hawak ang inspection sheet sa likod ng sasakyan, kita ang plate number" loading="lazy" width="960" height="720"><figcaption>Isang kuha: <b>plate, inspection sheet, at buong sasakyan</b>, kasama ang client.</figcaption></figure>
+<div class="note warn"><b>Pirmahan MO rin ang inspection sheet</b> bilang patunay na natanggap mo ang bayad, at isulat kung paano binayaran.</div>
+</div></section>
+
+<section class="s rel" data-hold><div class="in">
+<div class="tag">Release · Step 4 · Inspection sheet</div>
+<h2>OUT: walang blangko</h2>
+<div class="sheet" data-auto="1,1,2,3,5,6,7,4,4">
+<div class="zm" aria-live="polite"><div class="zv"></div><div class="zt"><b>Tap ang numero sa sheet</b><span>Para makita kung ano ang isusulat sa bawat bahagi.</span></div></div>
+<div class="shp"><img src="img/sheet.jpg" alt="Blankong inspection sheet na may mga numero" loading="lazy">
+<button class="pin" type="button" style="left:43.7%;top:8.6%" data-z="740,95,1250,175" data-h="Pickup date AT oras" data-t="Isulat ang date at oras, hal. Dec 14, 2026 · 1:00 PM. Kumpletuhin din ang return date at oras, plate number at make/model." aria-label="1. Pickup date AT oras">1</button>
+<button class="pin" type="button" style="left:18.8%;top:18.7%" data-z="225,225,625,345" data-h="Odometer OUT" data-t="Isulat nang malinaw. Nagkamali? Isang guhit lang sa mali at isulat ulit sa tabi. Huwag patungan." aria-label="2. Odometer OUT">2</button>
+<button class="pin" type="button" style="left:14.9%;top:28.1%" data-z="215,345,565,470" data-h="Fuel level" data-t="Gumuhit ng linya sa gauge kung nasaan ang karayom, at isulat ang OUT sa tabi." aria-label="3. Fuel level">3</button>
+<button class="pin" type="button" style="left:39.2%;top:23.8%" data-z="620,180,1030,500" data-h="Bawat row: OUT column" data-t="Engine, exterior, interior, tools: may sagot ang bawat row. Hindi applicable (hal. motor)? Isulat ang N/A." aria-label="4. Bawat row: OUT column">4</button>
+<button class="pin" type="button" style="left:38.7%;top:77.4%" data-z="620,1110,1025,1242" data-h="Autosweep / Easytrip OUT" data-t="Isulat ang balance, hal. ₱350. Walang RFID o motor? Isulat ang N/A, hindi gitling." aria-label="5. Autosweep / Easytrip OUT">5</button>
+<button class="pin" type="button" style="left:69.4%;top:41.0%" data-z="1050,160,1900,1170" data-h="Dating gasgas o yupi" data-t="Bilugan sa tamang drawing (kotse, SUV o van) ang existing na damage. Dapat tugma sa photos mo." aria-label="6. Dating gasgas o yupi">6</button>
+<button class="pin" type="button" style="left:16.4%;top:88.3%" data-z="205,1235,720,1420" data-h="Vehicle Released" data-t="Pirma ng client, balance, at amount received: halaga at paraan, hal. ₱1,450 · BPI. Pangalan at pirma mo." aria-label="7. Vehicle Released">7</button>
+</div>
+<div class="shc">Nakita: <b>0 / 7</b></div>
+</div>
+<div class="swipex"><b style="color:#FCA5A5">Mga nakitang mali</b><span>i-swipe pakaliwa →</span></div>
+<div class="ex">
+<figure><span class="mali">MALI</span><img src="img/s-time.jpg" alt="Pickup at return na date lang, walang oras" loading="lazy"><figcaption>Date lang, <b>walang oras</b>. Isulat pareho: date at oras.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/s-odo.jpg" alt="Odometer OUT na pinatungan ang numero" loading="lazy"><figcaption><b>Pinatungan</b> ang odometer, hindi mabasa. Isang guhit lang sa mali, isulat ulit sa tabi.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/fuel.jpg" alt="Inspection sheet na walang marka sa fuel level gauge" loading="lazy"><figcaption>Walang marka ang <b>fuel level</b>.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/toll-bal.jpg" alt="Autosweep at Easytrip balance na gitling lang ang nakasulat" loading="lazy"><figcaption>Gitling lang sa <b>Autosweep at Easytrip</b>. Isulat ang balance o N/A.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/s-rfid.jpg" alt="Blangkong Autosweep at Easytrip balance" loading="lazy"><figcaption>Blangko ang <b>Autosweep at Easytrip</b>. Motor o walang RFID? Isulat ang N/A.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/s-amount.jpg" alt="Amount received na pangalan lang ng bangko" loading="lazy"><figcaption>"BPI" lang sa <b>amount received</b>. Isulat ang halaga: ₱1,450 · BPI.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/datetime.jpg" alt="Pickup date na walang oras at blangkong return date" loading="lazy"><figcaption>Walang <b>oras</b> sa pickup, blangko ang <b>return date/time</b>.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Step 5</div>
+<h2>I-video ang client: 3 tanong</h2>
+<p>Maikli lang. Isama sa video ang <b>360 check</b> ng sasakyan.</p>
+<div class="q"><span class="n">1</span><div>"Saan n'yo po nakita ang page namin?"</div></div>
+<div class="q"><span class="n">2</span><div>"Ano-ano po ang mga ipinasa n'yong requirements?"</div></div>
+<div class="q"><span class="n">3</span><div>"Anong sasakyan po ang hiniram n'yo?"</div></div>
+</div></section>
+
+<section class="s rel"><div class="in">
+<div class="tag">Release · Step 6</div>
+<h2>Report agad sa WhatsApp</h2>
+<div class="card"><div class="lbl">I-send lahat ng ito</div>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>360 video</b> at client interview</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Photos</b> ng sasakyan, <b>fuel gauge</b> at <b>RFID</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Signed <b>contract</b> at <b>inspection sheet</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Picture ng <b>client hawak ang inspection sheet</b> (kita ang plate) at ng <b>ID</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Proof of payment</b>: cash o GCash screenshot</span></button>
+</div></div></section>
+
+<section class="s rec"><div class="in">
+<div class="tag">Receive · Kung sa airport</div>
+<h2>Airport return</h2>
+<div class="fx" style="padding:12px 16px"><div class="gk" style="margin:0;font-size:18px">Nasa airport ka na 1 oras bago. Palaging advance.</div></div>
+<div class="card" style="padding:10px"><svg class="ill" viewBox="0 0 320 124" role="img" aria-label="Drawing: bawal sa departure bay, sa parking area magkita.">
+<rect x="6" y="6" width="148" height="112" rx="10" fill="rgba(237,34,36,.12)" stroke="#ED2224" stroke-width="2"/>
+<path d="M58 30 l44 44 M102 30 l-44 44" stroke="#ED2224" stroke-width="8" stroke-linecap="round"/>
+<text class="tx" x="80" y="92" style="font-weight:800;dominant-baseline:central">DEPARTURE BAY</text>
+<text class="tx" x="80" y="107" style="fill:#FCA5A5;dominant-baseline:central">Bawal dito</text>
+<rect x="166" y="6" width="148" height="112" rx="10" fill="rgba(52,211,153,.12)" stroke="#34D399" stroke-width="2"/>
+<rect x="180" y="18" width="20" height="20" rx="4" fill="#2563EB"/><text x="190" y="28" style="fill:#fff;font:900 14px 'IBM Plex Sans',sans-serif;text-anchor:middle;dominant-baseline:central">P</text><text class="tx" x="206" y="28" style="text-anchor:start;font-weight:800;dominant-baseline:central">PARKING</text>
+<path d="M214 58 l14 14 l28 -28" fill="none" stroke="#34D399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="tx" x="240" y="92" style="font-weight:800;dominant-baseline:central">PARKING AREA</text>
+<text class="tx" x="240" y="107" style="fill:#86EFAC;dominant-baseline:central">Dito magkita</text>
+</svg></div>
+<div class="card">
+<div class="row"><span class="n">1</span><div>Sabihan ang client: <b>sa parking area kayo magkita</b></div></div>
+<div class="row"><span class="n">2</span><div>Doon gawin ang buong receive (Step 1 hanggang 7)</div></div>
+</div>
+<div class="note stop"><b>Bawal mag-receive sa departure bay.</b> Parking area lang.</div>
+</div></section>
+
+<section class="s rec"><div class="in">
+<div class="tag">Receive · Step 1</div>
+<h2>Pagdating ng client: hawak agad ang inspection sheet</h2>
+<p>Unahin ang <b>loob</b>. Markahan lahat sa inspection sheet habang nagche-check.</p>
+<div class="pair"><figure class="ph"><img src="img/floor.jpg" alt="Sahig sa driver side at pedals" loading="lazy" width="800" height="600"><figcaption><b>Sahig:</b> basura, buhangin, suka</figcaption></figure><figure class="ph"><img src="img/seat.jpg" alt="Upuan sa likod" loading="lazy" width="800" height="600"><figcaption><b>Upuan:</b> mantsa, amoy</figcaption></figure></div>
+<div class="card"><div class="lbl">Checklist</div>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Isulat ang <b>oras ng dating</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Full tank</b> ba? Picture-an ang fuel gauge</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Magkano ang balance ng <b>Autosweep</b> at <b>Easytrip</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Malinis</b> ba ang loob ng sasakyan?</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>May <b>suka</b> o <b>masamang amoy</b> ba sa loob? (hal. amoy isda)</span></button>
+</div>
+<div class="note warn"><b>Una ang loob, saka ang labas.</b> Exterior ang susunod na step.</div>
+</div></section>
+
+<section class="s rec"><div class="in">
+<div class="tag">Receive · Step 2</div>
+<h2>Saka i-inspect ang exterior</h2>
+<p>Parehong proseso noong release. Sundan ang <b>Photo guide</b>.</p>
+<div class="card"><div class="lbl">Checklist</div>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>360 video</b> ng buong sasakyan</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Kunan ang parehong <b>8 puwesto</b> at close-ups: bumper, windshield, gulong, pinto</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Ikumpara sa <b>release photos</b>: may bagong gasgas, yupi o sira?</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Kumpleto ba ang <b>helmet at add-ons</b>?</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>May dalang <b>contract</b> ba ang client?</span></button>
+</div>
+<div class="note stop"><b>Huwag munang ibalik ang ID</b> hangga't hindi tapos ang inspection at naayos ang charges.</div>
+</div></section>
+
+<section class="s rec"><div class="in">
+<div class="tag">Receive · Step 3</div>
+<h2>May additional charges ba?</h2>
+<div class="g2">
+<div class="ch"><b>Extra helmet</b><div>Kulang o dagdag na helmet</div></div>
+<div class="ch"><b>Fuel</b><div>Hindi full tank pagbalik</div></div>
+<div class="ch"><b>Toll fee</b><div>Nagamit na load ng Autosweep / Easytrip</div></div>
+<div class="ch"><b>Car wash</b><div>Madumi, may suka o amoy ang loob</div></div>
+</div>
+<div class="ch"><b>Late return</b> <span class="dg">DAGDAG</span><div>Lampas sa return time; i-confirm sa Reservation kung may charge</div></div>
+<div class="dark" style="gap:6px"><b>Isulat lahat sa inspection sheet</b><div style="font-size:14px;color:#BDBDBD">Bawat charge at magkano. Kung wala, isulat din: <b style="color:#fff">"No additional charges."</b></div></div>
+</div></section>
+
+<section class="s rec"><div class="in">
+<div class="tag">Receive · Step 4</div>
+<h2>May damage ba?</h2>
+<div class="dmg"><div class="hd">OO, MAY DAMAGE</div>
+<div class="row"><span class="n">1</span><div><b>I-report agad</b>, may photos at video</div></div>
+<div class="row"><span class="n">2</span><div><b>HUWAG ibalik ang ID</b> ng client</div></div>
+<div class="row"><span class="n">3</span><div><b>Coordinate sa Reservation</b></div></div>
+<div class="row"><span class="n">4</span><div>Sabihin sa client: <b>ipapa-quote</b> kung magkano ang damage</div></div>
+<div class="box"><b>Malaking damage?</b> I-hold ang client para pag-usapan, at <b>dalhin agad kasama ang client sa repair shop</b>.</div>
+</div>
+<div class="ok"><b>Walang damage?</b> Tuloy sa Step 5: pirma at refund.</div>
+</div></section>
+
+<section class="s rec" data-hold><div class="in">
+<div class="tag">Receive · Bago papirmahin ang client</div>
+<h2>IN: walang blangko</h2>
+<div class="sheet" data-auto="1,1,2,3,4,5,6,7,7,8,8">
+<div class="zm" aria-live="polite"><div class="zv"></div><div class="zt"><b>Tap ang numero sa sheet</b><span>Para makita kung ano ang isusulat sa bawat bahagi.</span></div></div>
+<div class="shp"><img src="img/sheet.jpg" alt="Blankong inspection sheet na may mga numero" loading="lazy">
+<button class="pin" type="button" style="left:58.5%;top:80.4%" data-z="1025,1185,1335,1250" data-h="Date/time ng balik" data-t="Isulat ang aktwal na date at oras ng pagbalik. Lagpas sa return time? Late return charge." aria-label="1. Date/time ng balik">1</button>
+<button class="pin" type="button" style="left:28.0%;top:18.7%" data-z="225,225,625,345" data-h="Odometer IN" data-t="Isulat ang reading pagbalik, sa IN column." aria-label="2. Odometer IN">2</button>
+<button class="pin" type="button" style="left:23.3%;top:28.1%" data-z="215,345,565,470" data-h="Fuel level IN" data-t="Markahan ulit ang gauge at isulat ang IN. Hindi full tank? Fuel charge." aria-label="3. Fuel level IN">3</button>
+<button class="pin" type="button" style="left:48.1%;top:23.8%" data-z="620,180,1030,500" data-h="Bawat row: IN column" data-t="Sagutan ang bawat row sa IN column. Hindi applicable? N/A." aria-label="4. Bawat row: IN column">4</button>
+<button class="pin" type="button" style="left:47.6%;top:77.4%" data-z="620,1110,1025,1242" data-h="Autosweep / Easytrip IN" data-t="Isulat ang balance pagbalik, o N/A." aria-label="5. Autosweep / Easytrip IN">5</button>
+<button class="pin" type="button" style="left:69.4%;top:41.0%" data-z="1050,160,1900,1170" data-h="Bagong damage" data-t="Markahan sa drawing ang bagong gasgas o yupi. Dapat tugma sa photos mo." aria-label="6. Bagong damage">6</button>
+<button class="pin" type="button" style="left:81.8%;top:86.0%" data-z="1420,1205,1885,1432" data-h="Charges box" data-t="Bilugan ang sagot (YES/NO, NONE/YES), huwag i-cross out. Toll at fuel: may halaga, o 0 kung wala." aria-label="7. Charges box">7</button>
+<button class="pin" type="button" style="left:44.9%;top:89.0%" data-z="790,1250,1390,1432" data-h="Vehicle Returned" data-t="Pirma ng client at total charges (0 kung wala). Bilugan ang ID na ibinalik: PPORT, NATLID, UMID o PRC. Wala sa listahan? Isulat kung anong ID. Pangalan at pirma mo." aria-label="8. Vehicle Returned">8</button>
+</div>
+<div class="shc">Nakita: <b>0 / 8</b></div>
+</div>
+<div class="swipex"><b style="color:#FCA5A5">Mga nakitang mali</b><span>i-swipe pakaliwa →</span></div>
+<div class="ex">
+<figure><span class="mali">MALI</span><img src="img/odo.jpg" alt="Inspection sheet na blangko ang odometer IN" loading="lazy"><figcaption>Blangko ang <b>Odometer IN</b>.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/charges.jpg" alt="Charges box na blangko ang toll at fuel" loading="lazy"><figcaption>Walang nakasulat sa <b>Toll</b> at <b>Fuel</b>. Wala? Isulat ang <b>0</b>.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/s-circle.jpg" alt="Charges box na ini-cross out ang sagot" loading="lazy"><figcaption><b>Ini-cross out</b> ang sagot sa damage at amoy. <b>Bilugan</b> dapat.</figcaption></figure>
+<figure><span class="mali">MALI</span><img src="img/s-total.jpg" alt="Blangkong total charges" loading="lazy"><figcaption>Blangko ang <b>total charges</b> kahit may ₱900 na extra helmet.</figcaption></figure>
+</div>
+<div class="note stop"><b>May blangko = hindi pa tapos.</b> Huwag papirmahin ang client hangga't may blangko.</div>
+</div></section>
+
+<section class="s rec"><div class="in">
+<div class="tag">Receive · Step 5</div>
+<h2>Pirma at security deposit refund</h2>
+<p>Kapag tapos ang inspection at <b>okay lahat</b>.</p>
+<div class="card"><div class="lbl">Checklist</div>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Papirmahan sa client ang <b>inspection sheet</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Sabihan ang client na <b>picture-an</b> ang signed inspection sheet</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Ipa-send sa client ang picture sa <b>group chat na naka-assign sa kanila</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span>Ipa-send din ang <b>bank account o GCash number</b> nila para sa refund</span></button>
+</div>
+<div class="fx"><div class="lbl" style="color:#000;opacity:.65;justify-content:center">SABIHIN SA CLIENT</div><div class="gk">Matatanggap ang security deposit refund within 24 to 48 hours</div></div>
+<div class="dark" style="gap:8px"><div class="lbl">Kung hingin agad ng client ang deposit</div><div class="hd" style="line-height:1.35">"Yan po kasi ang nakalagay sa kontrata. Nabasa n'yo po ba?"</div></div>
+</div></section>
+
+<section class="s rec"><div class="in">
+<div class="tag">Receive · Step 6</div>
+<h2>I-video ang client: 3 tanong</h2>
+<p><b>I-video ang client habang ini-interview.</b></p>
+<div class="q"><span class="n">1</span><div>"Kumusta po ang biyahe n'yo?"</div></div>
+<div class="q"><span class="n">2</span><div>"Kumusta po ang performance ng sasakyan?"</div></div>
+<div class="q"><span class="n">3</span><div>"Ire-recommend n'yo po ba ang EasyRide Car &amp; Motor Rental?"</div></div>
+</div></section>
+
+<section class="s rec"><div class="in">
+<div class="tag">Receive · Step 7</div>
+<h2>I-send sa WhatsApp: Returned GC</h2>
+<div class="card"><div class="lbl">I-send lahat ng ito</div>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>360 video</b> at client interview</span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Photos</b> ng sasakyan pagbalik, <b>fuel</b> at <b>RFID</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Signed inspection sheet</b></span></button>
+<button class="row tick" type="button" aria-pressed="false"><span class="ck"></span><span><b>Proof of payment</b> ng charges at <b>close-up ng damage</b> (kung meron)</span></button>
+</div></div></section>
+
+<section class="s eod"><div class="in">
+<div class="tag">Bago umuwi</div>
+<h2>End-of-day report</h2>
+<p>I-copy ang format at punan. Ilagay ang <b>plate # o unit</b> ng bawat sasakyan.</p>
+<pre id="eod">EOD REPORT – [petsa]
+
+Nahugasan: __
+ – [plate / unit]
+Na-car wash: __
+ – [plate / unit]
+Na-release: __
+ – [plate / unit]
+Na-receive: __
+ – [plate / unit]
+
+May damage / issue: [wala o detalye]
+Pending: [balance, charges, ID na naka-hold, refund]</pre>
+<button class="copy" id="copy" type="button">Copy format</button>
+</div></section>
+
+<section class="s eod"><div class="in">
+<div class="tag">Inspector · Sistema</div>
+<h2>Sheet Check</h2>
+<p>Bawat sheet, dadaan dito: <b>bago papirmahin</b> ang client at <b>bago i-send</b> sa GC. May isang ✗ = ibalik para ayusin.</p>
+<div class="audit">
+<div class="seg" role="tablist"><button type="button" class="on" data-m="out">OUT · Release</button><button type="button" data-m="in">IN · Receive</button></div>
+<label class="pl">Plate number <input id="aplate" type="text" autocomplete="off" placeholder="hal. ABC 1234" maxlength="12"></label>
+<div class="al" data-m="out"><div class="ag">Itaas</div>
+<div class="ar" data-k="0"><span>Pangalan ng client at plate number</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="1"><span>Make and model</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="2"><span>Pickup date <b>AT oras</b></span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="3"><span>Return date <b>AT oras</b></span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Odometer at fuel</div>
+<div class="ar" data-k="4"><span>Odometer OUT: malinaw, walang patong</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="5"><span>Fuel type: nakabilog</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="6"><span>Fuel level: may linya sa gauge, may label na <b>OUT</b></span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Tables (OUT column)</div>
+<div class="ar" data-k="7"><span>Engine: may sagot bawat row</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="8"><span>Exterior: may sagot bawat row</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="9"><span>Interior: may sagot o N/A</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="10"><span>Tools: may sagot o N/A</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">RFID at damage</div>
+<div class="ar" data-k="11"><span>Autosweep at Easytrip: balance o N/A</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="12"><span>Dating damage: nakamarka (o nakasulat na NONE)</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Vehicle Released</div>
+<div class="ar" data-k="13"><span>Pirma ng client</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="14"><span>Balance: may halaga</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="15"><span>Amount received: halaga + paraan (hal. ₱1,450 · BPI)</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="16"><span>Pangalan at pirma ng staff</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Proof</div>
+<div class="ar" data-k="17"><span>Photo: client hawak ang sheet, kita ang sasakyan at plate</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div></div>
+<div class="al" data-m="in" hidden><div class="ag">Pagbalik</div>
+<div class="ar" data-k="0"><span>Aktwal na date <b>AT oras</b> ng balik</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="1"><span>Late? Nasa charges (o may note ng extension)</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Odometer at fuel</div>
+<div class="ar" data-k="2"><span>Odometer IN: malinaw</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="3"><span>Fuel level IN: may linya, may label na <b>IN</b></span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Tables (IN column)</div>
+<div class="ar" data-k="4"><span>Engine: may sagot bawat row</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="5"><span>Exterior: may sagot bawat row</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="6"><span>Interior: may sagot o N/A</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="7"><span>Tools: may sagot o N/A</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">RFID at damage</div>
+<div class="ar" data-k="8"><span>Autosweep at Easytrip: balance o N/A</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="9"><span>Bagong damage: nakamarka (o NONE)</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Charges box</div>
+<div class="ar" data-k="10"><span>Contract, carwash, damage, amoy: <b>nakabilog</b>, walang cross-out</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="11"><span>Toll: halaga o 0</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="12"><span>Fuel: halaga o 0</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Vehicle Returned</div>
+<div class="ar" data-k="13"><span>Total charges: halaga o 0</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="14"><span>ID returned: nakabilog, o nakasulat ang klase</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="15"><span>Pirma ng client</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ar" data-k="16"><span>Pangalan at pirma ng staff</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div>
+<div class="ag">Proof</div>
+<div class="ar" data-k="17"><span>Signed sheet nasa GC, may bank o GCash para sa refund</span><button type="button" class="yb" aria-label="Tama">✓</button><button type="button" class="nb" aria-label="Mali o blangko">✗</button></div></div>
+<div class="ares"><div class="asc"><b id="apct">0%</b><span id="acnt">0 / 0 na-check</span></div><div id="astat" class="ast">I-check ang bawat item.</div></div>
+<div class="abtn"><button type="button" class="copy" id="acopy">Kopyahin ang report para sa GC</button><button type="button" class="ln" id="areset">I-reset</button></div>
+</div>
+</div></section>
+
+<section class="s eod" data-quiz><div class="in">
+<div class="tag">Inspector challenge</div>
+<h2>Ikaw ang inspector</h2>
+<p>Totoong sheet ito (naka-blur ang pangalan at pirma). <b>Hanapin ang 9 na mali.</b> I-tap kung saan mo nakita.</p>
+<div class="hunt">
+<div class="hbar"><span>Nakita: <b class="hn">0 / 9</b></span><small class="htip" hidden>↔ i-swipe para makita ang buong sheet</small><button type="button" class="hzm" aria-pressed="false">🔍 Zoom</button></div>
+<div class="hv fit"><div class="hi"><img src="img/sample.jpg" alt="Sample na inspection sheet na may mga mali" draggable="false"><i class="hz" style="left:46.56%;top:3.06%;width:43.92%;height:4.42%" data-b="880,45,1710,110"><em>1</em></i><i class="hz" style="left:10.05%;top:12.59%;width:5.82%;height:6.12%" data-b="190,185,300,275"><em>2</em></i><i class="hz" style="left:3.97%;top:24.15%;width:10.32%;height:6.12%" data-b="75,355,270,445"><em>3</em></i><i class="hz" style="left:3.17%;top:31.29%;width:46.30%;height:45.44%" data-b="60,460,935,1128"><em>4</em></i><i class="hz" style="left:26.46%;top:76.87%;width:23.02%;height:8.50%" data-b="500,1130,935,1255"><em>5</em></i><i class="hz" style="left:2.65%;top:93.88%;width:21.16%;height:3.06%" data-b="50,1380,450,1425"><em>6</em></i><i class="hz" style="left:71.69%;top:85.37%;width:19.84%;height:6.60%" data-b="1355,1255,1730,1352"><em>7</em></i><i class="hz" style="left:71.69%;top:92.11%;width:10.85%;height:5.85%" data-b="1355,1354,1560,1440"><em>8</em></i><i class="hz" style="left:36.51%;top:91.84%;width:13.23%;height:2.86%" data-b="690,1350,940,1392"><em>9</em></i></div></div>
+<ol class="hl"><li hidden><b>1. Pickup at return:</b> Date lang, <b>walang oras</b>.</li><li hidden><b>2. Odometer OUT:</b> <b>Pinatungan</b> ang numero. Isang guhit lang sa mali, isulat ulit sa tabi.</li><li hidden><b>3. Fuel level:</b> Isang marka lang, <b>walang OUT o IN</b>.</li><li hidden><b>4. Tables:</b> <b>Blangko lahat</b> ng OUT at IN. Motor? Isulat ang N/A.</li><li hidden><b>5. Autosweep / Easytrip:</b> <b>Blangko</b>. Motor o walang RFID? N/A.</li><li hidden><b>6. Amount received:</b> "BPI" lang. Dapat <b>halaga + paraan</b>: ₱1,450 · BPI.</li><li hidden><b>7. Carwash, damage, amoy:</b> <b>Ini-cross out</b> ang sagot. Bilugan dapat.</li><li hidden><b>8. Toll at fuel:</b> Blangko ang toll, "NA" ang fuel. Dapat <b>halaga o 0</b>.</li><li hidden><b>9. Total charges:</b> <b>Blangko</b> kahit may ₱900 na extra helmet.</li></ol>
+<div class="abtn"><button type="button" class="ln hshow">Ipakita ang sagot</button><button type="button" class="ln hre">Ulitin</button></div>
+</div>
+</div></section>
+
+<section class="s eod" id="dqs"><div class="in">
+<div class="tag">Daily quiz · 20 tanong</div>
+<h2>Daily Quiz ng Unit Handler</h2>
+<p>Iba-iba ang 20 tanong <b>araw-araw</b> at <b>bawat tao</b>. Inuuna ang mga namali mo dati, para lahat ng parte ng sistema ay maalala mo.</p>
+<div class="card prz"><div class="lbl">Premyo sa unang subok ng araw</div>
+<div class="pzg"><div><b>17</b><span>85%</span><em>₱50</em></div><div><b>18</b><span>90%</span><em>₱100</em></div><div><b>19</b><span>95%</span><em>₱150</em></div><div class="top"><b>20</b><span>Perfect</span><em>₱200</em></div></div>
+<p style="font-size:13.5px;color:var(--mut);margin:12px 0 0;line-height:1.6">Pasado: <b style="color:#fff">17 / 20 (85%)</b> at walang mali sa mga tanong na may <span class="crit">CRITICAL</span></p></div>
+<form class="card" id="dqin" autocomplete="off"><div class="lbl">Mag-sign up</div>
+<label class="pl">Buong pangalan <input id="dqn" type="text" maxlength="40" autocomplete="name" placeholder="Pangalan at apelyido" style="text-transform:none"></label>
+<label class="pl">Mobile number <input id="dqm" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="09XX XXX XXXX"></label>
+<p class="tapnote" style="margin:0;text-align:left">Hindi ipapakita ang mobile number mo sa ranking. Sa result mo lang ito na ise-send sa GC.</p>
+<div class="fb no ferr"></div>
+<button class="copy" type="submit">Mag-sign up at simulan</button></form>
+<div class="dqbar" id="dqbar" hidden></div>
+<div id="dqq" class="dqlist"></div>
+<div class="score" id="dqend" hidden></div>
+<button class="lnk" type="button" id="dqout" hidden>Hindi ikaw? Mag-sign out</button>
+</div></section>
+
+<section class="s eod" id="dqr"><div class="in">
+<div class="tag">Resulta at premyo</div>
+<h2>Resulta mo ngayong araw</h2>
+<div id="dqres" class="dqres"></div>
+</div></section>
+
+<section class="s eod" id="rks"><div class="in">
+<div class="tag">Ranking</div>
+<h2>Ranking ng Unit Handler</h2>
+<p>Galing sa mga result na sinend sa GC at na-check ng manager. Unang subok lang bawat araw ang bilang.</p>
+<div class="seg" id="rkv"><button type="button" data-v="m" class="on">Ngayong buwan</button><button type="button" data-v="d">Ngayong araw</button><button type="button" data-v="a">Lahat</button></div>
+<div id="rkl" class="rkl"></div>
+<div id="rkm"></div>
+<p class="tapnote" id="rku"></p>
+<details class="card mgr" id="rkg"><summary>Para sa manager: i-update ang ranking</summary>
+<p style="font-size:13.5px;color:var(--mut);margin:0">I-copy ang mga result mula sa GC (puwedeng marami nang sabay) at i-paste dito. Iche-check ng app ang code ng bawat isa bago isama.</p>
+<textarea id="rkt" rows="7" placeholder="I-paste dito ang mga result"></textarea>
+<button class="copy" type="button" id="rkc">I-check</button>
+<div id="rko"></div>
+<button class="copy" type="button" id="rkp" hidden>I-update ang ranking</button>
+<div class="fb" id="rkpo"></div>
+</details>
+<script type="application/json" id="rkdata">{"v":1,"u":0,"r":[]}</script>
+</div></section>
+
+</main>
+<div class="hint" id="hint" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Swipe up</div>
+</div>
+
+<div class="nv" id="nv" hidden><div class="wrap"><b>Walang boses dito.</b> Hindi gumagana ang text-to-speech sa app na ito. Buksan ang link sa <b>Chrome</b> o <b>Safari</b> para may voice-over. Tuloy pa rin ang slides, music at captions.<a href="https://claude.ai/artifact/3f3nmYkttxiXBdNmzbX1Zy" target="_blank" rel="noopener">Buksan sa browser</a></div></div>
+<div class="cap" aria-live="polite"><p id="cap"></p></div>
+<div class="ctl"><div class="wrap">
+<div class="grp">
+<button class="ib" id="mus" type="button" aria-label="Music on/off" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+<button class="ib" id="voi" type="button" aria-label="Voice-over on/off" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></button>
+</div>
+<div class="grp">
+<button class="ib" id="prev" type="button" aria-label="Nakaraang slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+<button class="ib main" id="play" type="button" aria-label="Play"><svg id="ico" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<button class="ib" id="next" type="button" aria-label="Susunod na slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="cnt" id="cnt">1 / 26</div>
+</div></div>
+
+<div class="ov" id="ov">
+<svg class="sw" style="bottom:0" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 118 C90 58 170 150 260 92 S360 38 400 66 L400 170 L0 170Z" fill="url(#gw)"/><path d="M0 142 C100 92 185 166 272 122 S372 84 400 104 L400 170 L0 170Z" fill="#0A0A0A" opacity=".8"/></svg>
+<div class="logo" style="font-size:30px;gap:12px"><span class="lm" style="width:48px;height:48px;border-radius:10px" aria-hidden="true"><svg width="40" height="40" viewBox="20 40 472 432"><g transform="translate(276 256) skewX(-12) translate(-256 -256)"><g fill="#0B0B0C"><rect x="80" y="126" width="98" height="46" rx="23"/><rect x="40" y="233" width="138" height="46" rx="23"/><rect x="104" y="340" width="74" height="46" rx="23"/><rect x="204" y="104" width="62" height="304" rx="12"/><path d="M204 104 L318 104 A104 104 0 0 1 318 312 L204 312 Z"/><path d="M292 290 L360 290 L446 388 C455 398 449 408 436 408 L390 408 C381 408 374 404 369 397 L286 302 Z"/></g><circle cx="318" cy="208" r="58" fill="#F5B800"/><circle cx="318" cy="208" r="24" fill="#0B0B0C"/></g></svg></span><span class="lt">Easy<b>Ride</b></span></div>
+<p class="ovk">Unit Handler</p>
+<h2>Release &amp; Receiving Operation</h2>
+<p>Video guide na may voice-over at music. Lakasan ang volume, tapos pindutin ang Play. Swipe up para sa susunod na slide.</p>
+<button class="big" id="start" type="button" aria-label="Simulan ang video guide"><svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<button class="ln" id="skip" type="button">Basahin na lang, walang tunog</button>
+</div>
+</div>
+
+<script>
+{
+const NARR=[
+"Kumusta, ka-EasyRide! Welcome sa EasyRide Car and Motor Rental. Ito ang gabay mo bilang Unit Handler: Release and Receiving Operation. Tatlong golden rules: walang picture, walang patunay. Malinis bago i-release. At kapag may damage, hold ang ID.",
+"Release, step one. Gabi pa lang o umaga, hingin sa Reservation ang full details: client, sasakyan, balance, ID, oras ng release at return, at add-ons.",
+"Step two. Hugasan lahat ng ire-release, isang oras kada sasakyan. Apat na sasakyan at ala una ang release? Magsimula nang alas nuwebe.",
+"Kung sa airport ang release, nandun ka na isang oras bago dumating ang client. Sa Terminal 1 at Terminal 2, mag-park muna sa parking area. Paglabas ng client, sunduin siya sa bay number 4, bumalik sa parking area, at doon mag-inspect at mag-release. Sa Terminal 3, mag-park sa covered parking area, at maglakad papunta sa arrival area para sunduin ang client. Pagbalik sa parking area, saka mag-inspect at mag-release.",
+"Step three. Mag three sixty video. Magsimula sa harap at umikot pa-clockwise sa walong puwesto. Picture-an din ang fuel gauge at i-check ang balance ng Autosweep at Easytrip.",
+"Kunan ng close-up ang front bumper sa tatlong section, windshield, headlights, apat na gulong, pinto at mirror, rear bumper, dashboard, at loob. Bawat damage, dalawang photo: malayo at malapit.",
+"Kung motor, kunan ang mga gulong, ilaw, mirrors, panel, tangke, body, upuan, muffler, at plate. Huwag kalimutan ang helmet.",
+"Step four. Papirmahan ang contract at inspection sheet, i-collect ang balance, at kunin ang ID. Kunan ng picture ang client na hawak ang inspection sheet, kita ang sasakyan at plate number. Pirmahan mo rin ang sheet bilang patunay ng bayad.",
+"Bago umalis ang sasakyan, i-check ang inspection sheet. Isulat ang pickup date at oras. Isulat nang malinaw ang odometer. Markahan ang fuel level sa gauge. Isulat ang balance ng Autosweep at Easytrip, o N/A kung wala. Bilugan sa drawing ang dati nang gasgas. Sa amount received, isulat ang halaga, hindi lang ang bangko. Sa bawat row, lagyan ng sagot o N/A. Walang dapat blangko.",
+"Step five. I-video ang client at itanong: Saan n'yo po nakita ang page namin? Ano po ang ipinasa n'yong requirements? At anong sasakyan po ang hiniram n'yo?",
+"Step six. I-report agad sa WhatsApp ang video, photos, fuel at RFID, signed papers, client at ID, at proof of payment.",
+"Ngayon, ang receive. Kung sa airport ang balik, nandun ka na rin isang oras bago. Sabihan ang client na sa parking area kayo magkita. Bawal mag-receive sa departure bay.",
+"Pagdating ng client, hawak mo agad ang inspection sheet. Isulat ang oras ng dating, i-check kung full tank, at ang balance ng Autosweep at Easytrip. Tingnan kung malinis ang loob, at kung may suka o amoy, tulad ng amoy isda. Markahan lahat sa sheet.",
+"Saka i-inspect ang exterior, parehong proseso noong release, at ikumpara sa release photos. Huwag munang ibalik ang ID.",
+"May charges ba? Extra helmet, fuel, toll, car wash, o late return. Isulat lahat sa inspection sheet.",
+"May damage? I-report agad, huwag ibalik ang ID, at mag-coordinate sa Reservation. Sabihin sa client na ipapa-quote ito. Kapag malaki ang damage, dalhin agad ang client sa repair shop.",
+"Bago papirmahin ang client, i-check ulit ang inspection sheet. Isulat ang oras ng balik. Isulat ang odometer in. Markahan ulit ang fuel level. Sagutan ang bawat row sa IN column. Isulat ang balance ng Autosweep at Easytrip, o N/A. Markahan sa drawing ang bagong damage. Bilugan ang sagot sa contract, carwash, damage at amoy, huwag i-cross out. Lagyan ng halaga ang toll at fuel, o zero kung wala. Isulat ang total charges, at bilugan kung anong ID ang ibinalik. Huwag papirmahin ang client hangga't may blangko.",
+"Kapag okay lahat, papirmahan sa client ang inspection sheet. Ipa-picture ito at ipa-send sa group chat nila, kasama ang bank account o GCash number para sa refund. Sabihin na matatanggap ito within twenty-four to forty-eight hours. Kung hingin agad, sabihin: Yan po kasi ang nakalagay sa kontrata. Nabasa n'yo po ba?",
+"Saka i-video ang client habang ini-interview. Kumusta po ang biyahe n'yo? Kumusta po ang performance ng sasakyan? At ire-recommend n'yo po ba ang EasyRide Car and Motor Rental?",
+"Step seven. Ipadala lahat sa WhatsApp, sa Returned GC.",
+"Bago umuwi, gawin ang end of day report: ilan ang nahugasan, na-car wash, na-release, at na-receive, kasama ang plate number.",
+"Ngayon, gawin nating sistema. Bawat inspection sheet, dadaan sa Sheet Check. Gamitin ito bago papirmahin ang client, at bago i-send sa group chat. I-tap ang check o ekis sa bawat item. Kapag may ekis, ibalik sa unit handler para ayusin. Tapos i-copy ang report at i-send sa group chat.",
+"Ikaw na ang inspector! Totoong sheet ito na may siyam na mali. I-tap ang bawat mali na makita mo.",
+"Daily quiz na! Mag-sign up muna gamit ang buong pangalan at mobile number mo. Dalawampung tanong ito, iba-iba araw-araw. Kailangan ng eighty-five percent, o labimpitong tama, para pumasa at magka-premyo. Kapag perfect, dalawandaang piso!",
+"Ito ang resulta mo. Balikan ang mga mali, tapos i-copy ang result at i-send sa group chat para sa premyo at ranking. Bukas, bagong set ulit, ka-EasyRide!",
+"Ito ang ranking ng mga Unit Handler. Ina-update ito ng manager mula sa mga result sa group chat. Galingan mo para nasa itaas ka, ka-EasyRide!"
+];
+const DUR=[[1.94,2.78,3.96,3.26,1.99,2.42],[1.87,7.85],[1.87,3.41,2.64,2.06],[4.22,3.94,6.22,6.36,3.43],[1.87,1.87,3.34,4.25],[7.97,3.1],[5.69,1.99],[1.87,4.58,4.78,2.81],[3.19,2.35,2.26,2.3,3.72,2.57,3.46,2.62,1.87],[1.87,3.67,2.35,2.26],[1.87,6.94],[1.87,3.38,3.05,2.35],[3.19,5.04,4.2,1.87],[5.16,2.02],[1.87,3.34,2.23],[1.87,4.08,2.47,3.48],[3.43,1.94,1.97,2.14,2.47,3.41,2.45,4.37,3.05,3.94,2.66],[3.34,5.35,3.77,3.65,1.87],[2.76,1.87,2.45,3.6],[1.87,2.69],[6.84],[2.14,2.76,3.98,2.5,3.1,2.98],[1.87,2.26,2.26],[1.87,3.58,2.81,4.54,2.3],[1.87,5.33,2.66],[2.4,3.36,2.88]];
+const AU=new Audio(),PRE=new Audio();AU.preload='auto';PRE.preload='auto';
+const src=(i,k)=>'a/'+i+'_'+k+'.mp3';
+const SECS=[["Simula",0,[[0,0]]],["Release",1,[[1,3],[7,10]]],["Photos",4,[[4,6]]],["Receive",11,[[11,19]]],["Report",20,[[20,20]]],["Inspector",21,[[21,22]]],["Quiz",23,[[23,24]]],["Ranking",25,[[25,25]]]];
+const N=NARR.length,$=id=>document.getElementById(id);
+const deck=$('deck'),slides=[...deck.children],cap=$('cap'),hint=$('hint');
+const S={wait:false,audOK:null,i:0,playing:false,music:true,voice:true,sent:0,tok:0,timer:0,guard:0,vo:null};
+const sents=i=>NARR[i].match(/[^.!?]+[.!?]+/g)||[NARR[i]];
+
+$('bars').innerHTML=NARR.map(()=>'<i><b></b></i>').join('');
+const bars=[...$('bars').children].map(x=>x.firstChild);
+$('chips').innerHTML=SECS.map((s,k)=>`<button type="button" data-k="${k}">${s[0]}</button>`).join('');
+const chips=[...$('chips').children];
+chips.forEach(b=>b.addEventListener('click',()=>go(SECS[+b.dataset.k][1])));
+
+function setBar(p,ms){
+  bars.forEach((b,k)=>{b.style.transition='none';b.style.width=k<S.i?'100%':k>S.i?'0%':b.style.width});
+  const b=bars[S.i];
+  if(ms){void b.offsetWidth;b.style.transition=`width ${ms}ms linear`}
+  b.style.width=(p*100)+'%';
+}
+function ui(){
+  const t=(S.i+1)+' / '+N;$('cnt').textContent=t;$('cnt2').textContent=t;
+  chips.forEach((b,k)=>b.classList.toggle('on',SECS[k][2].some(r=>S.i>=r[0]&&S.i<=r[1])));
+  const on=chips.find(b=>b.classList.contains('on'));
+  if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+  hint.hidden=!($('ov').hidden&&S.i===0);
+  $('play').setAttribute('aria-label',S.playing?'Pause':'Play');
+  $('ico').innerHTML=S.playing?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+}
+
+/* ---------- voice ---------- */
+const TTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+S.ttsOK=TTS?null:false;
+function pickVoice(){
+  if(!TTS)return;
+  let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+  S.vo=vs.find(v=>/^(fil|tl)/i.test(v.lang))||vs.find(v=>/en[-_]PH/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+if(TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){speechSynthesis.onvoiceschanged=pickVoice}}
+function noVoice(){S.ttsOK=false;$('nv').hidden=false;$('voi').classList.add('off')}
+function stopTalk(){
+  S.tok++;S.wait=false;clearTimeout(S.timer);clearTimeout(S.guard);clearTimeout(S.sg);
+  AU.onended=null;AU.onerror=null;try{AU.pause()}catch(e){}
+  if(TTS)try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}
+  duck(false);
+}
+function say(){
+  if(!S.playing)return;
+  const tok=S.tok,list=sents(S.i);
+  if(S.sent>=list.length){
+    setBar(1,0);
+    if(slides[S.i]._pending&&slides[S.i]._pending()){S.wait=true;cap.textContent=S.i<N-1?(slides[S.i].querySelector('.hunt')?'Hanapin ang mali, tapos swipe up para tumuloy.':'Sagutin ang quiz, tapos swipe up para tumuloy.'):'Sagutin ang quiz sa screen.';ui();return}
+    S.timer=setTimeout(()=>{if(tok!==S.tok)return;S.i<N-1?go(S.i+1):finish()},800);
+    return;
+  }
+  const t=list[S.sent].trim();cap.textContent=t;
+  const sl=slides[S.i],mx=sl.offsetHeight-deck.clientHeight;
+  sl.dispatchEvent(new CustomEvent('sent',{detail:S.sent}));
+  if(mx>8&&S.sent>0){prog=true;const sh=sl.hasAttribute('data-hold')&&sl.querySelector('.sheet');deck.scrollTo({top:sh?(S.sent<list.length-1?sl.offsetTop+Math.min(mx,Math.max(0,sh.getBoundingClientRect().top-sl.getBoundingClientRect().top-12)):sl.offsetTop+mx):sl.offsetTop+mx*S.sent/Math.max(1,list.length-1),behavior:'smooth'})}
+  const d=DUR[S.i]&&DUR[S.i][S.sent],est=d?Math.round(d*1000):Math.max(1800,t.split(/\s+/).length*350),t0=Date.now();
+  setBar(S.sent/list.length,0);setBar((S.sent+1)/list.length,est);
+  let done=false;
+  const next=()=>{if(done||tok!==S.tok)return;done=true;clearTimeout(S.guard);clearTimeout(S.sg);duck(false);S.sent++;S.timer=setTimeout(say,180)};
+  if(S.voice&&S.audOK!==false&&d){
+    AU.onended=next;
+    AU.onerror=()=>{if(done||tok!==S.tok)return;done=true;clearTimeout(S.guard);S.audOK=false;AU.onerror=null;AU.onended=null;S.timer=setTimeout(say,0)};
+    AU.src=src(S.i,S.sent);
+    const nk=S.sent+1<list.length?[S.i,S.sent+1]:S.i+1<N?[S.i+1,0]:null;
+    if(nk){PRE.src=src(nk[0],nk[1]);try{PRE.load()}catch(e){}}
+    S.guard=setTimeout(next,est*2+5000);
+    duck(true);
+    const pr=AU.play();
+    if(pr&&pr.catch)pr.catch(err=>{if(done||tok!==S.tok)return;if(err&&err.name==='NotAllowedError'){done=true;pause();cap.textContent='Pindutin ang Play para tumuloy ang voice-over.'}else{done=true;S.audOK=false;clearTimeout(S.guard);AU.onended=null;S.timer=setTimeout(say,0)}});
+  }else if(S.voice&&S.ttsOK!==false){
+    let started=false;
+    const u=new SpeechSynthesisUtterance(t);
+    if(S.vo){u.voice=S.vo;u.lang=S.vo.lang}else u.lang='fil-PH';
+    u.rate=1.15;
+    u.onstart=()=>{started=true;S.ttsOK=true};
+    u.onend=next;
+    u.onerror=e=>{if(!started&&e&&e.error!=='interrupted'&&e.error!=='canceled'){noVoice();S.timer=setTimeout(next,Math.max(0,est-(Date.now()-t0)))}else next()};
+    S.sg=setTimeout(()=>{if(started||done||tok!==S.tok)return;try{speechSynthesis.cancel()}catch(e){}noVoice();S.timer=setTimeout(next,Math.max(0,est-(Date.now()-t0)))},S.ttsOK?6000:2500);
+    S.guard=setTimeout(next,est*2.5+4000);
+    duck(true);
+    try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){noVoice();S.timer=setTimeout(next,est)}
+  }else S.timer=setTimeout(next,est);
+}
+
+/* ---------- music (made live in the browser) ---------- */
+let ac,mg,sg,nb,nextT=0,step=0,sched=0;
+const BPM=98,ST=60/BPM/4,mf=m=>440*2**((m-69)/12);
+const CH=[[48,[60,64,67,71]],[45,[57,60,64,67]],[41,[53,57,60,64]],[43,[55,59,62,67]]];
+const ARP=[0,1,2,3,2,1,0,2];
+function initAudio(){
+  if(ac)return;
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  ac=new C();
+  const m=ac.createGain();m.gain.value=.9;m.connect(ac.destination);
+  mg=ac.createGain();mg.gain.value=0;mg.connect(m);
+  sg=ac.createGain();sg.gain.value=.6;sg.connect(m);
+  nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
+  const d=nb.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;
+  nextT=ac.currentTime+.15;sched=setInterval(tick,60);
+}
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+function tone(f,t,type,peak,a,dec,dest){
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+  env(g,t,a,peak,dec);o.connect(g);g.connect(dest||mg);o.start(t);o.stop(t+a+dec+.05);
+}
+function noise(t,type,freq,peak,dec,dest){
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=nb;f.type=type;f.frequency.value=freq;env(g,t,.003,peak,dec);
+  s.connect(f);f.connect(g);g.connect(dest||mg);s.start(t);s.stop(t+dec+.05);
+}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);env(g,t,.004,.45,.22);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.3)}
+function tick(){
+  while(nextT<ac.currentTime+.25){
+    const b=step%16,c=CH[Math.floor(step/16)%4],t=nextT;
+    if(b===0)c[1].forEach(n=>{tone(mf(n),t,'triangle',.028,.5,16*ST,mg);tone(mf(n)*1.003,t,'sine',.02,.6,16*ST,mg)});
+    if(b===0||b===6||b===8)tone(mf(c[0]),t,'triangle',.11,.01,.35);
+    if(b%2===0)tone(mf(c[1][ARP[b/2]]+12),t,'sine',.045,.005,.28);
+    if(b===0||b===8||b===10)kick(t);
+    if(b===4||b===12)noise(t,'bandpass',1800,.09,.12);
+    if(b%4===2)noise(t,'highpass',7500,.035,.05);
+    nextT+=ST;step++;
+  }
+}
+function musLevel(talk){if(!mg)return;mg.gain.setTargetAtTime(S.music&&S.playing?(talk?.3:.7):0,ac.currentTime,.25)}
+function duck(on){musLevel(on)}
+function sfx(){
+  if(!ac||!S.playing)return;const t=ac.currentTime+.01;
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(3200,t+.3);
+  env(g,t,.12,.12,.25);s.connect(f);f.connect(g);g.connect(sg);s.start(t);s.stop(t+.45);
+  tone(mf(88),t+.08,'sine',.07,.005,.6,sg);tone(mf(93),t+.16,'sine',.06,.005,.7,sg);
+}
+
+/* ---------- navigation ---------- */
+let prog=false,st=0;
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  const changed=i!==S.i;S.i=i;
+  prog=true;deck.scrollTo({top:slides[i].offsetTop,behavior:'smooth'});
+  clearTimeout(st);st=setTimeout(()=>prog=false,700);
+  arrive(changed);
+}
+function arrive(changed){
+  ui();
+  if(S.playing){stopTalk();S.sent=0;if(changed)sfx();S.timer=setTimeout(say,changed?500:0)}
+  else{cap.textContent=S.voice?'':sents(S.i)[0];setBar(0,0)}
+}
+deck.addEventListener('scroll',()=>{
+  clearTimeout(st);
+  st=setTimeout(()=>{prog=false;const i=idx();if(i!==S.i){S.i=i;arrive(true)}},140);
+},{passive:true});
+function idx(){const y=deck.scrollTop+deck.clientHeight*.4;let k=0;for(let j=0;j<N;j++)if(slides[j].offsetTop<=y)k=j;return k}
+let rz=0;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{deck.scrollTop=slides[S.i].offsetTop},120)});
+
+function play(){
+  initAudio();if(ac&&ac.state!=='running')ac.resume().catch(()=>{});
+  if(S.done){S.done=false;S.i=0;deck.scrollTop=0}
+  S.playing=true;musLevel(false);ui();stopTalk();S.sent=0;if(S.voice&&S.ttsOK===false)noVoice();say();
+}
+function pause(){S.playing=false;stopTalk();musLevel(false);ui()}
+function finish(){S.playing=false;S.done=true;stopTalk();musLevel(false);setBar(1,0);cap.textContent='Tapos na! Pindutin ang Play para ulitin.';ui()}
+
+$('start').addEventListener('click',()=>{$('ov').hidden=true;play()});
+$('ov').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+$('skip').addEventListener('click',()=>{$('ov').hidden=true;S.voice=false;S.music=false;tg();cap.textContent='Swipe up para sa susunod na slide.';ui()});
+$('play').addEventListener('click',()=>S.playing?pause():play());
+$('prev').addEventListener('click',()=>go(S.i-1));
+$('next').addEventListener('click',()=>go(S.i+1));
+function tg(){$('mus').classList.toggle('off',!S.music);$('mus').setAttribute('aria-pressed',S.music);$('voi').classList.toggle('off',!S.voice);$('voi').setAttribute('aria-pressed',S.voice)}
+$('mus').addEventListener('click',()=>{S.music=!S.music;tg();if(S.music)initAudio();musLevel(false)});
+$('voi').addEventListener('click',()=>{S.voice=!S.voice;if(S.voice&&TTS&&S.ttsOK===false){S.ttsOK=null;$('nv').hidden=true}tg();if(S.playing){stopTalk();say()}});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button'))return;
+  if(['ArrowDown','PageDown','ArrowRight'].includes(e.key)){e.preventDefault();go(S.i+1)}
+  else if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(S.i-1)}
+});
+$('copy').addEventListener('click',()=>{
+  const b=$('copy'),txt=$('eod').textContent;
+  const done=m=>{b.textContent=m;setTimeout(()=>b.textContent='Copy format',1800)};
+  try{navigator.clipboard.writeText(txt).then(()=>done('Na-copy!'),()=>done('Hindi ma-copy, i-hold ang text'))}catch(e){done('Hindi ma-copy, i-hold ang text')}
+});
+/* ---------- interactive: tap checklists, legend points, quiz ---------- */
+function snd(k){
+  if(!S.music&&!S.voice)return;initAudio();if(!ac)return;if(ac.state!=='running')ac.resume().catch(()=>{});
+  const t=ac.currentTime+.01;
+  if(k==='tick')tone(mf(84),t,'sine',.09,.004,.14,sg);
+  else if(k==='untick')tone(mf(74),t,'sine',.05,.004,.1,sg);
+  else if(k==='all'){[84,88,91,96].forEach((n,j)=>tone(mf(n),t+j*.07,'sine',.07,.005,.35,sg))}
+  else if(k==='ok'){tone(mf(84),t,'sine',.1,.005,.25,sg);tone(mf(91),t+.1,'sine',.1,.005,.45,sg)}
+  else if(k==='no'){tone(147,t,'square',.035,.005,.2,sg);tone(123,t+.13,'square',.035,.005,.3,sg)}
+  else if(k==='pt')tone(mf(79),t,'triangle',.07,.004,.18,sg);
+}
+document.querySelectorAll('.card').forEach(c=>{
+  const ts=[...c.querySelectorAll('.tick')];if(!ts.length)return;
+  const l=c.querySelector('.lbl'),ct=document.createElement('span');ct.className='ct';l.appendChild(ct);
+  const upd=()=>{const n=ts.filter(t=>t.getAttribute('aria-pressed')==='true').length;ct.textContent=n===ts.length?'✓ Kumpleto':n+' / '+ts.length;ct.classList.toggle('done',n===ts.length);return n};
+  upd();
+  ts.forEach(t=>t.addEventListener('click',()=>{const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);snd(upd()===ts.length&&on?'all':on?'tick':'untick')}));
+});
+document.querySelectorAll('.sheet').forEach(sh=>{
+  const ps=[...sh.querySelectorAll('.pin')],zv=sh.querySelector('.zv'),zt=sh.querySelector('.zt'),ct=sh.querySelector('.shc'),seen=new Set(),auto=(sh.dataset.auto||'').split(',').map(Number);
+  let cur=-1;
+  const show=k=>{if(k<0||k>=ps.length)return;cur=k;const p=ps[k],[x0,y0,x1,y1]=p.dataset.z.split(',').map(Number),W=zv.clientWidth||320,w=x1-x0,hh=y1-y0;
+    let sc=W/w;const H=Math.min(190,Math.max(70,hh*sc));if(hh*sc>H)sc=H/hh;
+    const ox=(W-w*sc)/2,oy=(H-hh*sc)/2;
+    zv.style.height=H+'px';zv.style.backgroundSize=(2016*sc)+'px '+(1512*sc)+'px';zv.style.backgroundPosition=(ox-x0*sc)+'px '+(oy-y0*sc)+'px';
+    zt.innerHTML='<b>'+(k+1)+' · '+p.dataset.h+'</b><span>'+p.dataset.t+'</span>';
+    ps.forEach((q,j)=>{q.classList.toggle('on',j===k);q.setAttribute('aria-pressed',j===k)});p.classList.add('seen');seen.add(k);
+    ct.innerHTML=seen.size===ps.length?'<b>✓ Nakita lahat</b>':'Nakita: <b>'+seen.size+' / '+ps.length+'</b>';ct.classList.toggle('done',seen.size===ps.length)};
+  ps.forEach((p,k)=>{p.setAttribute('aria-pressed','false');p.addEventListener('click',()=>{show(k);snd(seen.size===ps.length?'all':'pt')})});
+  sh.closest('.s').addEventListener('sent',e=>{const n=auto[e.detail];if(n&&n-1!==cur)show(n-1)});
+});
+document.querySelectorAll('.leg').forEach(lg=>{
+  const inn=lg.closest('.in'),pts=[...inn.querySelectorAll('.ill .pt')],bs=[...lg.children],pv=inn.querySelector('.pv'),sl=lg.closest('.s');let cyc=0;
+  const sel=(k,on)=>{bs.forEach((x,j)=>{x.classList.toggle('on',on&&j===k);x.setAttribute('aria-pressed',on&&j===k);if(pts[j])pts[j].classList.toggle('on',on&&j===k)});
+    if(!pv||!on)return;const b=bs[k],im=pv.querySelector('img'),dm=pv.querySelector('.dm'),dl=pv.querySelector('.dml');
+    im.src=b.dataset.img;im.alt=b.querySelector('span').textContent;pv.querySelector('.pvc').innerHTML='<i>'+(k+1)+'</i><span>'+b.querySelector('span').innerHTML+'</span>';
+    if(b.dataset.dm){const v=b.dataset.dm.split(',');dm.style.left=v[0]+'%';dm.style.top=v[1]+'%';dm.style.width=v[2]+'%';dm.hidden=dl.hidden=false}else dm.hidden=dl.hidden=true};
+  const pick=k=>{clearInterval(cyc);const on=pv?true:!bs[k].classList.contains('on');sel(k,on);if(on)snd('pt')};
+  bs.forEach((b,k)=>{b.setAttribute('aria-pressed','false');if(pv)b.setAttribute('aria-label',(k+1)+'. '+b.textContent.replace(/^\d+/,''));b.addEventListener('click',()=>pick(k))});
+  if(!pv)return;sel(0,true);pts.forEach((p,k)=>p.addEventListener('click',()=>pick(k)));
+  setTimeout(()=>bs.forEach(b=>{const im=new Image();im.src=b.dataset.img}),3000);
+  sl.addEventListener('sent',e=>{if(e.detail!==+(pv.dataset.cyc||1))return;clearInterval(cyc);let k=0;sel(0,true);cyc=setInterval(()=>{k++;if(k>=bs.length||slides[S.i]!==sl){clearInterval(cyc);return}sel(k,true)},+(pv.dataset.ms||1150))});
+});
+function resume(sl){if(S.wait&&S.playing&&slides[S.i]===sl){S.wait=false;const tk=S.tok;S.timer=setTimeout(()=>{if(tk===S.tok)S.i<N-1?go(S.i+1):finish()},2600)}ui()}
+document.querySelectorAll('[data-quiz]').forEach(sl=>{
+  const qs=[...sl.querySelectorAll('.qz')];if(!qs.length)return;
+  const sc=sl.querySelector('.score'),re=sl.querySelector('.qre'),pass=+(sl.dataset.pass||0);let na=0,nr=0;
+  sl._pending=()=>na<qs.length;
+  qs.forEach(q=>{
+    const bs=[...q.querySelectorAll('.opts button')],a=+q.dataset.a,fb=q.querySelector('.fb');
+    bs.forEach((b,k)=>b.addEventListener('click',()=>{
+      if(q.dataset.done)return;q.dataset.done='1';const ok=k===a;
+      bs[a].classList.add('right');if(!ok)b.classList.add('wrong');bs.forEach(x=>x.disabled=true);
+      fb.className='fb '+(ok?'ok2':'no');fb.textContent=(ok?'Tama! ':'Hindi. ')+q.dataset.why;if(q.dataset.ans&&!q.querySelector('.qa')){const im=new Image();im.className='qa';im.src=q.dataset.ans;im.alt='Halimbawa ng tamang pagsulat';fb.after(im)}
+      na++;if(ok)nr++;snd(ok?'ok':'no');
+      if(na===qs.length){
+        sc.hidden=false;const p=pass?nr>=pass:nr===qs.length;sc.classList.toggle('fail',!!pass&&!p);
+        sc.textContent=nr+' / '+qs.length+(pass?(p?' · Pasado! Galing, ka-EasyRide!':' · Hindi pa pasado. Balikan ang OUT at IN, tapos ulitin.'):(p?' · Galing, ka-EasyRide!':' · Balikan ang slides at ulitin.'));
+        re.hidden=false;snd(p?'all':'no');resume(sl);
+      }
+    }));
+  });
+  re.addEventListener('click',()=>{na=0;nr=0;sc.hidden=true;re.hidden=true;qs.forEach(q=>{delete q.dataset.done;q.querySelectorAll('.opts button').forEach(b=>{b.disabled=false;b.className=''});const f=q.querySelector('.fb');f.textContent='';f.className='fb';const qa=q.querySelector('.qa');if(qa)qa.remove()})});
+});
+/* ---------- Daily quiz: 20 items, daily + per-person shuffle, sign-in, prizes ---------- */
+(function(){
+const CATS=[['R1','Bago mag-release',2],['R2','Inspection at photos',3],['R3','Papeles, bayad, report',3],['S1','Sheet: OUT',3],['V1','Receive',3],['S2','Sheet: IN',3],['F1','Refund at closing',3]];
+const PRIZE=[[20,200],[19,150],[18,100],[17,50]],PASS=17,TOTAL=20;
+// [id,cat,slide,critical,question,[options: first is correct],why,img,cap,ans]
+const QB=[
+['r1','R1',1,0,'Kailan hihingin sa Reservation ang full details ng release?',['Gabi pa lang o maaga sa umaga, bago ang release','Pagdating na ng client','Pagkatapos ng release'],'Para handa ka: client, sasakyan, balance, ID, oras at add-ons.'],
+['r2','R1',2,0,'6 na sasakyan, 2 PM ang release. Anong oras ka magsisimulang maghugas?',['8:00 AM','12:00 NN','1:00 PM','10:00 AM'],'6 na sasakyan × 1 oras = 6 oras bago mag-2 PM.'],
+['r3','R1',2,0,'4 na sasakyan, 1 PM ang release. Kailan magsisimula ng hugas?',['9:00 AM','11:00 AM','12:00 NN'],'4 × 1 oras = 4 oras bago mag-1 PM.'],
+['r4','R1',3,0,'Airport release. Gaano ka kaaga dapat nandoon?',['1 oras bago dumating ang client','15 minuto bago','Pagdating ng client'],'Palaging advance: 1 oras bago.'],
+['r5','R1',3,0,'NAIA T1 o T2: saan mo susunduin ang client?',['Sa Bay 4, tapos balik sa parking area','Sa departure bay','Sa arrival exit, doon na mag-release'],'Park muna, sunduin sa Bay 4, bumalik sa parking, doon mag-inspect at mag-release.'],
+['r6','R1',3,0,'NAIA T3: ano ang tamang gawin?',['Mag-park sa covered parking, maglakad papunta sa arrival area','Sunduin sa Bay 4','Hintayin sa departure bay'],'Sa T3: covered parking, lakad papunta sa arrival.'],
+['r7','R1',1,0,'Alin ang HINDI kasama sa full details mula sa Reservation?',['Paboritong kulay ng client','Return date at oras','Add-ons tulad ng helmet','Balance na babayaran'],'Client, unit, balance, ID, oras ng release at return, add-ons.'],
+['r8','R1',0,0,'Ano ang golden rule tungkol sa photos?',['Walang picture, walang patunay','Isang picture lang, sapat na','Picture-an lang kung may damage'],'Kung walang photo, wala tayong patunay kapag may reklamo.'],
+['i1','R2',4,0,'Saan magsisimula ang 360 video at saan iikot?',['Sa harap, pa-clockwise','Sa likod, pa-counterclockwise','Kahit saan'],'Harap muna, tapos pa-clockwise sa 8 puwesto.'],
+['i2','R2',5,0,'Ilang photo sa bawat damage?',['2: malayo at malapit','1: malapit lang','3: harap, gilid, likod'],'Malayo para kita kung nasaan, malapit para kita ang damage.'],
+['i3','R2',5,0,'Paano kukunan ang close-up ng gasgas?',['Lumapit, maliwanag, huwag mag-zoom','Mag-zoom mula sa malayo','Kahit madilim, basta may kuha'],'Malinaw dapat. Lumapit, huwag mag-zoom.'],
+['i4','R2',5,0,'Ano ang isusulat mo sa Odometer OUT?',['105,779','106,209','11:28'],'Ang ODO sa display ang odometer. Ang 106,209 ay change-oil sticker.','img/dash.jpg','Totoong dashboard','img/dash-a.jpg'],
+['i5','R2',5,0,'Ano ang fuel level dito?',['Full','Half','Halos ubos'],'Puno lahat ng bars, kaya full tank.','img/lcd.jpg','Totoong dashboard','img/lcd-a.jpg'],
+['i6','R2',6,0,'Motor ito. Ano ang odometer?',['8,652','10:40','0'],'TOTAL ang odometer sa motor. Ang 10:40 ay orasan, ang 0 ay speed.','img/m4q.jpg','Totoong panel ng motor','img/m4.jpg'],
+['i7','R2',6,0,'Motor ang ire-release. Ano ang madalas makalimutan?',['Ang helmet: kunan loob at labas','Ang windshield','Ang trunk'],'Bawat helmet na kasama, kunan loob at labas.'],
+['i8','R2',4,0,'Bukod sa 360 video, ano pa ang kasama sa inspection?',['Fuel gauge, RFID balance at existing na gasgas','Gulong lang','Wala na'],'Fuel, Autosweep at Easytrip, at lahat ng existing na gasgas.'],
+['i9','R2',5,1,'May existing na gasgas bago i-release. Ano ang gagawin?',['Kunan malayo at malapit, at bilugan sa drawing ng sheet','Hayaan na, maliit lang','Sabihin lang sa client'],'Kung hindi naka-record, puwedeng isisi sa susunod na client o sa atin.'],
+['p1','R3',7,1,'Ano ang dapat kita sa picture ng client sa release?',['Client hawak ang sheet, kita ang sasakyan at plate','Mukha lang ng client','ID ng client lang'],'Isang kuha: client, inspection sheet, sasakyan at plate number.',0,0,'img/client-a.jpg'],
+['p2','R3',7,0,'Cash ang bayad ng client. Ano ang gagawin?',['Bilangin sa harap ng client at isulat sa sheet','Bilangin pagbalik sa office','Huwag nang bilangin'],'Bilangin sa harap niya para walang kulang o duda.'],
+['p3','R3',7,0,'Bakit pipirmahan MO rin ang inspection sheet sa release?',['Patunay na natanggap mo ang bayad','Para lang may design','Hindi na kailangan'],'Pirma mo = natanggap mo ang bayad, at isulat kung paano binayaran.'],
+['p4','R3',9,0,'Ano ang 3 tanong sa client video sa RELEASE?',['Saan nakita ang page, anong requirements, anong sasakyan','Kumusta ang biyahe, performance, ire-recommend ba','Pangalan, edad, address'],'Ang 3 tanong sa receive ay para sa review.'],
+['p5','R3',10,0,'Saan ire-report agad ang release?',['Sa WhatsApp','Sa text kinabukasan','Sa Facebook post'],'Report agad sa WhatsApp, kumpleto.'],
+['p6','R3',10,0,'Alin ang HINDI kasama sa release report sa WhatsApp?',['Selfie mo','360 video at client interview','Proof of payment','Client hawak ang sheet at ang ID'],'Video, photos, fuel at RFID, signed papers, client at ID, proof of payment.'],
+['p7','R3',7,0,'Kailan kinukuha ang ID ng client?',['Sa release, kasama ng inspection sheet','Pagbalik na lang','Hindi na kailangan'],'Kunin sa release, isama sa inspection sheet.'],
+['o1','S1',8,0,'Ano ang kulang dito?',['Oras','Plate number','Pirma'],'Date AT oras, sa pickup at return.','img/q1c.jpg','Totoong sheet','img/q1a.jpg'],
+['o2','S1',8,0,'Nagkamali ka ng sulat sa odometer. Ano ang tama?',['Isang guhit sa mali, isulat ulit sa tabi','Patungan ang numero','Kulayan ng tinta ang mali'],'Dapat mabasa pa rin ang mali at ang tama.','img/q2c.jpg','Totoong sheet','img/q2a.jpg'],
+['o3','S1',8,0,'Paano isusulat ang fuel level?',['Linya sa gauge + isulat ang OUT o IN','Isulat ang "half" sa notes','Bilugan ang buong gauge'],'Isang linya sa OUT, isa sa IN, may label pareho.','img/q3c.jpg','Blankong sheet','img/q3a.jpg'],
+['o4','S1',8,0,'Motor, walang RFID. Ano ang isusulat sa Autosweep at Easytrip?',['N/A','Iwan na blangko','Gitling (-)'],'N/A = hindi applicable. Ang blangko at gitling ay parang nakalimutan.','img/q4c.jpg','Totoong sheet','img/q4a.jpg'],
+['o5','S1',8,0,'Ano ang tamang sulat sa Amount Received?',['Halaga at paraan: ₱1,450 · BPI','Bangko lang: BPI','"Bayad na"'],'Halaga at paraan ng bayad.','img/q5c.jpg','Totoong sheet','img/q5a.jpg'],
+['o6','S1',8,0,'Walang child seat ang sasakyan. Ano ang isusulat sa row na iyon?',['N/A','Iwan na blangko','Ekis'],'Walang dapat blangko. Hindi applicable = N/A.'],
+['o7','S1',8,1,'Ilang blangko ang puwede sa sheet bago umalis ang sasakyan?',['Wala. Bawat row may sagot o N/A','2 o 3, okay lang','Kahit ilan, basta may pirma'],'Walang blangko. Kapag may blangko, walang patunay.'],
+['o8','S1',8,0,'Saan ilalagay ang existing na gasgas?',['Bilugan sa drawing ng sasakyan sa sheet','Sa likod ng sheet','Hindi na isusulat'],'Bilugan sa drawing, kasama ng photos.'],
+['o9','S1',8,0,'Motor ang ire-release. Hindi applicable ang Engine section. Ano ang tama?',['Isulat ang N/A','Guhitan nang pahilis ang buong section','Iwan na blangko'],'N/A sa bawat row na hindi applicable, para malinaw.'],
+['v1','V1',11,1,'Airport return. Saan kayo magkikita ng client?',['Sa parking area','Sa departure bay','Sa labas ng terminal, sa kalsada'],'Bawal mag-receive sa departure bay.'],
+['v2','V1',12,0,'Pagdating ng client sa receive, ano ang UNANG i-inspect?',['Ang loob','Ang labas','Ang gulong'],'Una ang loob, saka ang labas.'],
+['v3','V1',14,0,'May suka o amoy isda sa loob. Anong charge?',['Car wash','Fuel','Late return'],'Madumi, may suka o amoy = car wash.'],
+['v4','V1',15,1,'May bagong gasgas pagbalik. Ibabalik mo ba agad ang ID?',['Hindi, i-hold muna','Oo, ibalik agad'],'Hold ang ID. I-report, coordinate sa Reservation, ipa-quote.'],
+['v5','V1',15,1,'Malaki ang damage. Ano ang gagawin?',['I-hold ang client at dalhin agad sa repair shop','Pauwiin na, tatawagan na lang','Ikaw na ang magpresyo'],'Malaking damage: hold, at sabay kayong pumunta sa repair shop.'],
+['v6','V1',15,0,'May damage. Sino ang kino-coordinate mo?',['Reservation','Client lang','Wala, ikaw na bahala'],'Laging coordinate sa Reservation.'],
+['v7','V1',14,0,'Lampas sa return time ang balik. Ano ang gagawin?',['I-confirm sa Reservation kung may late charge','Hayaan na','Singilin agad ng doble'],'Ang Reservation ang magko-confirm ng late charge.'],
+['v8','V1',14,0,'Hindi full tank pagbalik. Anong charge?',['Fuel','Car wash','Toll'],'Kulang na gas = fuel charge.'],
+['v9','V1',13,0,'Ano ang ikukumpara mo sa exterior inspection sa receive?',['Ang release photos','Ang photos ng ibang sasakyan','Wala'],'Ikumpara sa release photos para makita ang bago.'],
+['v10','V1',14,0,'Nagamit ang load ng Autosweep o Easytrip. Anong charge?',['Toll fee','Fuel','Car wash'],'Nagamit na load = toll fee.'],
+['n1','S2',16,0,'Walang damage pagbalik. Paano sasagutan ang DAMAGE: NONE / YES?',['Bilugan ang NONE','I-cross out ang YES','I-cross out ang NONE'],'Bilugan ang sagot. Ang cross-out ay nakakalito.','img/q6c.jpg','Blankong sheet','img/q6a.jpg'],
+['n2','S2',16,0,'Walang fuel charge. Ano ang isusulat sa FUEL?',['0','Iwan na blangko','WALA'],'Sa toll, fuel at total charges: halaga o 0.','img/q7c.jpg','Totoong sheet','img/q7a.jpg'],
+['n3','S2',16,0,'May extra helmet na ₱900, wala nang iba. Ano ang Total Charges?',['₱900','Iwan na blangko','0'],'Lahat ng charges, isusuma sa Total Charges.','img/q8c.jpg','Totoong sheet','img/q8a.jpg'],
+['n4','S2',16,0,'Driver\'s license ang iniwang ID, wala sa listahan. Ano ang gagawin?',['Isulat: Driver\'s License','Iwan na blangko','Bilugan ang NATLID'],'Wala sa pagpipilian? Isulat kung anong ID.','img/q9c.jpg','Blankong sheet','img/q9a.jpg'],
+['n5','S2',16,1,'Kailan papipirmahin ang client sa Vehicle Returned?',['Kapag wala nang blangko at tama lahat','Pagdating ng client','Bago mag-inspect'],'Sheet Check muna. Walang blangko bago pumirma.','img/q10c.jpg','Blankong sheet'],
+['n6','S2',16,1,'Blangko pa ang Odometer IN pero nagmamadali ang client. Ano ang gagawin?',['Isulat muna bago papirmahin','Papirmahin na, isusulat mamaya','Laktawan'],'Huwag papirmahin hangga\'t may blangko.'],
+['n7','S2',16,0,'Walang toll na nagamit. Ano ang isusulat sa TOLL?',['0','WALA','Iwan na blangko'],'Numero ang charges. Walang charge = 0.'],
+['n8','S2',16,0,'Bayad na ang extra helmet noong release. Wala nang charge pagbalik. Total Charges?',['0','Iwan na blangko','₱250 ulit'],'Bayad na sa release, kaya 0 sa return. Huwag iwang blangko.'],
+['n9','S2',16,0,'Walang amoy ang loob. Paano sasagutan ang INTERIOR FOUL ODOR?',['Bilugan ang NONE','I-cross out ang NONE','Isulat ang "ok"'],'Bilugan, huwag i-cross out.'],
+['f1','F1',17,1,'Hinihingi agad ng client ang deposit. Ano ang sasabihin mo?',['"Yan po kasi ang nakalagay sa kontrata. Nabasa n\'yo po ba?"','"Sige po, ibibigay ko na."','"Hindi ko po alam."'],'Refund within 24 to 48 hours, ayon sa kontrata.'],
+['f2','F1',17,0,'Gaano katagal bago matanggap ang deposit refund?',['24 hanggang 48 hours','1 linggo','Agad-agad'],'24 to 48 hours.'],
+['f3','F1',17,1,'Ano ang hihingin sa client para sa refund?',['Bank account o GCash number','GCash PIN o password','Wala'],'Number lang. Huwag kailanman humingi ng PIN o password.'],
+['f4','F1',17,0,'Saan ipapadala ng client ang picture ng signed sheet?',['Sa group chat nila','Sa personal mong number','Hindi na kailangan'],'Sa naka-assign na group chat, kasama ang bank o GCash number.'],
+['f5','F1',18,0,'Ano ang 3 tanong sa interview video sa RECEIVE?',['Kumusta ang biyahe, performance ng sasakyan, ire-recommend ba ang EasyRide','Saan nakita ang page, requirements, anong sasakyan','Kailan ulit kayo uupa'],'Ang 3 tanong ng release ay iba.'],
+['f6','F1',19,0,'Tapos na ang receive. Saan ipapadala lahat?',['Sa Returned GC sa WhatsApp','Sa release GC','Sa gallery mo lang'],'Returned GC.'],
+['f7','F1',20,0,'Ano ang laman ng End of Day report?',['Ilan ang nahugasan, na-car wash, na-release, na-receive + plate','Ilang oras ka nag-break','Pangalan ng lahat ng client'],'Bilang at plate number ng bawat isa.'],
+['f8','F1',21,0,'May ✗ sa Sheet Check. Ano ang susunod?',['Ibalik sa unit handler para ayusin bago i-send','I-send na lang','Burahin ang ✗'],'Ayusin muna bago i-send.'],
+['f9','F1',21,0,'Kailan gagamitin ang Sheet Check?',['Bago papirmahin ang client at bago i-send sa GC','Isang beses kada linggo','Kapag may reklamo lang'],'Bawat sheet, bago pirma at bago i-send.']
+].map(r=>({id:r[0],cat:r[1],sl:r[2],c:!!r[3],q:r[4],o:r[5],why:r[6],img:r[7]||'',cap:r[8]||'',ans:r[9]||''}));
+const BY={};QB.forEach(q=>BY[q.id]=q);
+const CN={};CATS.forEach(c=>CN[c[0]]=c[1]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h32=s=>{let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h};
+const rng=seed=>{let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+const shuf=(arr,r)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Manila'})}catch(e){return new Date().toISOString().slice(0,10)}};
+const KEY='erdq3';let MEM={};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return MEM}};
+const save=st=>{MEM=st;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pid=id=>String(id).trim().toUpperCase().replace(/\s+/g,' ');
+const code=(id,d,s,c,m,f)=>(h32(pid(id)+'|'+d+'|'+s+'|'+c+'|'+m+'|'+f+'|er-dq-r5n')%2176782336).toString(36).toUpperCase().padStart(6,'0');
+const hm=ts=>{try{return new Date(ts).toLocaleTimeString('en-US',{timeZone:'Asia/Manila',hour:'numeric',minute:'2-digit'})}catch(e){return new Date(ts).toTimeString().slice(0,5)}};
+const dev=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':'Computer'};
+const prizeOf=(s,critOk)=>{if(!critOk)return 0;for(const [n,p] of PRIZE)if(s>=n)return p;return 0};
+const peso=n=>'₱'+n;
+
+const qs=document.getElementById('dqs'),rs=document.getElementById('dqr');if(!qs||!rs)return;
+const form=qs.querySelector('#dqin'),bar=qs.querySelector('#dqbar'),box=qs.querySelector('#dqq'),end=qs.querySelector('#dqend'),res=rs.querySelector('#dqres');
+let st=load(),me=null,P=null,T=null,timer=0;
+qs._pending=()=>!(T&&T.done);
+
+function pick(d,id,P){
+  const r=rng(h32(d+'|'+pid(id))),ids=[];
+  CATS.forEach(([c,,n])=>{
+    const pool=QB.filter(q=>q.cat===c).map(q=>({q,k:(P.miss[q.id]>0?0:(P.seen[q.id]?2:1)),m:P.miss[q.id]||0,s:P.seen[q.id]||'',t:r()}));
+    pool.sort((a,b)=>a.k-b.k||b.m-a.m||(a.s<b.s?-1:a.s>b.s?1:0)||a.t-b.t);
+    shuf(pool.slice(0,n).map(x=>x.q.id),r).forEach(x=>ids.push(x));
+  });
+  return ids;
+}
+function perm(qid,n){return shuf([...Array(n).keys()],rng(h32(T.d+'|'+pid(me.n)+'|'+qid)))}
+function start(){
+  P=st.p[pid(me.n)]||(st.p[pid(me.n)]={miss:{},seen:{},hist:[]});
+  const d=today();
+  if(!P.today||P.today.d!==d)P.today={d,ids:pick(d,me.n,P),ans:{},t0:Date.now(),done:false,first:null,round:1};
+  T=P.today;T.li=me.at||T.li||T.t0;T.dv=T.dv||dev();save(st);render();
+}
+function render(){
+  form.hidden=true;bar.hidden=false;qs.querySelector('#dqout').hidden=false;
+  box.innerHTML=T.ids.map((qid,i)=>{const q=BY[qid],pm=perm(qid,q.o.length);
+    return '<div class="qz dq" data-i="'+i+'"><div class="dqh"><span class="qcat">'+esc(CN[q.cat])+'</span>'+(q.c?'<span class="crit">CRITICAL</span>':'')+'</div><b>'+(i+1)+'. '+esc(q.q)+'</b>'+
+    (q.img?'<figure class="qf"><img class="qi" src="'+q.img+'" alt="'+esc(q.cap)+'" loading="lazy"><figcaption>'+esc(q.cap)+'</figcaption></figure>':'')+
+    '<div class="opts">'+pm.map(k=>'<button type="button" data-k="'+k+'">'+esc(q.o[k])+'</button>').join('')+'</div><div class="fb"></div></div>'}).join('');
+  box.querySelectorAll('.dq').forEach(el=>{const i=+el.dataset.i,qid=T.ids[i];
+    el.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>answer(el,i,qid,+b.dataset.k)));
+    if(T.ans[qid]!==undefined)show(el,qid,T.ans[qid],false)});
+  upd();if(T.done)finish(false);
+}
+function show(el,qid,k,fresh){const q=BY[qid],ok=k===0;
+  el.querySelectorAll('.opts button').forEach(b=>{const bk=+b.dataset.k;b.disabled=true;if(bk===0)b.classList.add('right');else if(bk===k)b.classList.add('wrong')});
+  const fb=el.querySelector('.fb');fb.className='fb '+(ok?'ok2':'no');fb.textContent=(ok?'Tama! ':'Hindi. ')+q.why;
+  if(q.ans&&!el.querySelector('.qa')){const im=new Image();im.className='qa';im.src=q.ans;im.alt='Halimbawa ng tama';fb.after(im)}
+  if(!ok&&!el.querySelector('.bk')){const b=document.createElement('button');b.type='button';b.className='bk';b.textContent='Balikan ang slide ↗';b.addEventListener('click',()=>jump(q.sl));el.appendChild(b)}
+  if(fresh)snd(ok?'ok':'no');
+}
+function answer(el,i,qid,k){if(T.ans[qid]!==undefined||T.done)return;T.ans[qid]=k;
+  P.seen[qid]=T.d;if(k!==0)P.miss[qid]=(P.miss[qid]||0)+1;else if(P.miss[qid])P.miss[qid]--;
+  save(st);show(el,qid,k,true);upd();
+  if(Object.keys(T.ans).length===T.ids.length)finish(true);
+}
+function tally(){let s=0,ct=0,cr=0;const by={};CATS.forEach(c=>by[c[0]]=[0,0]);
+  T.ids.forEach(qid=>{const q=BY[qid],ok=T.ans[qid]===0;by[q.cat][1]++;if(ok){s++;by[q.cat][0]++}if(q.c){ct++;if(ok)cr++}});return{s,ct,cr,by}}
+function upd(){const n=Object.keys(T.ans).length,t=tally();
+  bar.innerHTML='<span>👤 <b>'+esc(me.n)+'</b></span><span>'+n+' / '+T.ids.length+' nasagot</span><span>✓ '+t.s+'</span>'+(T.round>1?'<span class="prac">Practice</span>':'');}
+function finish(fresh){
+  const t=tally();T.done=true;if(!T.t1)T.t1=Date.now();
+  if(!T.first){T.first={s:t.s,ct:t.ct,cr:t.cr,sec:Math.round((T.t1-T.t0)/1000),miss:T.ids.filter(q=>T.ans[q]!==0),ans:Object.assign({},T.ans),t1:T.t1};
+    P.hist=(P.hist||[]).filter(h=>h.d!==T.d).concat([{d:T.d,s:t.s,c:t.cr===t.ct}]).slice(-30)}
+  save(st);
+  const f=T.first,ok=f.s>=PASS&&f.cr===f.ct,pz=prizeOf(f.s,f.cr===f.ct);
+  end.hidden=false;end.className='score'+(ok?'':' fail');
+  end.textContent=(T.round>1?'Practice: '+t.s+' / '+TOTAL+' · ':'')+'Opisyal: '+f.s+' / '+TOTAL+' · '+(ok?'PASADO':'HINDI PA PASADO')+(pz?' · '+peso(pz):'');
+  results();if(fresh){snd(ok?'all':'no');resume(qs)}
+}
+function fmt(sec){return Math.floor(sec/60)+'m '+(sec%60)+'s'}
+function report(){const f=T.first,pz=prizeOf(f.s,f.cr===f.ct),ok=f.s>=PASS&&f.cr===f.ct,fin=hm(f.t1||T.t1);
+  return 'EasyRide Daily Quiz\nPangalan: '+me.n+'\nMobile: '+me.mob+'\nPetsa: '+T.d+'\nNatapos: '+fin+' ('+fmt(f.sec)+')\nScore: '+f.s+'/'+TOTAL+' ('+Math.round(f.s/TOTAL*100)+'%) · '+(ok?'PASADO':'HINDI PA PASADO')+'\nCritical: '+f.cr+'/'+f.ct+'\nPremyo: '+(pz?peso(pz):'wala')+
+  (f.miss.length?'\nMga mali:\n'+f.miss.map(q=>'✗ ['+q+'] '+BY[q].q).join('\n'):'\nMga mali: wala')+'\nCode: '+code(me.n+' '+me.mob,T.d,f.s,f.cr+'/'+f.ct,f.miss.slice().sort().join(','),fin)}
+function results(){
+  if(!T||!T.done||!T.first){res.innerHTML='<div class="note">Tapusin muna ang <b>Daily Quiz</b> sa naunang slide. Lalabas dito ang score, premyo at mga babalikan mo.</div>';return}
+  const f=T.first,cok=f.cr===f.ct,ok=f.s>=PASS&&cok,pz=prizeOf(f.s,cok),t=tally();
+  const byF={};CATS.forEach(c=>byF[c[0]]=[0,0]);T.ids.forEach(q=>{byF[BY[q].cat][1]++;if(!f.miss.includes(q))byF[BY[q].cat][0]++});
+  const hist=(P.hist||[]).slice(-7);let streak=0;for(let i=P.hist.length-1;i>=0;i--){const h=P.hist[i];if(h.s>=PASS&&h.c)streak++;else break}
+  res.innerHTML='<div class="dqbig '+(ok?'ok':'no')+'"><div class="n">'+f.s+'<small>/'+TOTAL+'</small></div><div><b>'+(ok?'PASADO':'HINDI PA PASADO')+'</b><span>'+Math.round(f.s/TOTAL*100)+'% · Critical '+f.cr+'/'+f.ct+' · '+fmt(f.sec)+'</span></div><div class="pz">'+(pz?peso(pz):'₱0')+'<small>premyo</small></div></div>'+
+  (!cok?'<div class="note stop"><b>May mali sa CRITICAL.</b> Kahit mataas ang score, walang premyo. Ito ang mga bagay na may epekto sa pera o kaligtasan.</div>':(!ok?'<div class="note warn">Kailangan ng <b>'+PASS+' / '+TOTAL+'</b> (85%) para pumasa. Balikan ang mga mali sa ibaba.</div>':''))+
+  '<div class="card"><div class="lbl">Score sa bawat bahagi</div>'+CATS.map(([c,n])=>{const [a,b]=byF[c];return '<div class="cb"><span>'+esc(n)+'</span><i><b style="width:'+(b?a/b*100:0)+'%" class="'+(a===b?'f':'')+'"></b></i><em>'+a+'/'+b+'</em></div>'}).join('')+'</div>'+
+  (f.miss.length?'<div class="card"><div class="lbl">Balikan ang mga ito</div>'+f.miss.map(q=>{const x=BY[q];return '<div class="ms"><b>'+esc(x.q)+'</b><span>Tamang sagot: '+esc(x.o[0])+'</span><button type="button" class="bk" data-s="'+x.sl+'">Balikan ang slide ↗</button></div>'}).join('')+'</div>':'<div class="ok"><b>Perfect!</b> Walang mali. Galing, ka-EasyRide!</div>')+
+  '<div class="card"><div class="lbl">Huling 7 araw'+(streak>1?' · 🔥 '+streak+' araw na sunod-sunod pasado':'')+'</div><div class="hs">'+hist.map(h=>'<span class="'+(h.s>=PASS&&h.c?'p':'f')+'"><b>'+h.s+'</b>'+h.d.slice(5)+'</span>').join('')+'</div></div>'+
+  '<div class="card snd"><div class="lbl">I-send sa GC para sa premyo at ranking</div><p>I-copy ang result at i-paste sa group chat. Ang manager ang maglalagay nito sa <b>Ranking</b>.</p>'+
+  '<div class="abtn"><button class="copy" type="button" id="dqcp">I-copy ang result</button><button class="copy ghost" type="button" id="dqrk">Ranking ↓</button></div>'+
+  '<details class="recd"><summary>Tingnan ang result</summary><pre class="rep" id="dqrep"></pre></details></div>'+
+  '<div class="abtn"><button class="copy ghost" type="button" id="dqpr">Practice ulit</button></div>'+
+  '<p class="tapnote">Ang <b>unang subok</b> lang sa araw ang opisyal at may premyo. Bukas, bagong 20 tanong.</p>';
+  res.insertBefore(res.querySelector('.snd'),res.querySelector('.card'));
+  const rp=report();res.querySelector('#dqrep').textContent=rp;res.querySelector('#dqrk').addEventListener('click',()=>jump(document.getElementById('rks')));
+  res.querySelectorAll('.bk[data-s]').forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.s)));
+  res.querySelector('#dqcp').addEventListener('click',e=>copyTxt(report(),e.target));
+  res.querySelector('#dqpr').addEventListener('click',()=>{T.ans={};T.done=false;T.round=(T.round||1)+1;save(st);end.hidden=true;render();jump(qs)});
+}
+function copyTxt(txt,btn){const done=m=>{const o=btn.textContent;btn.textContent=m;setTimeout(()=>btn.textContent=o,1800)};
+  try{navigator.clipboard.writeText(txt).then(()=>done('Na-copy!'),()=>fallback())}catch(e){fallback()}
+  function fallback(){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done('Na-copy!')}catch(e){done('I-hold ang text para i-copy')}ta.remove()}}
+function jump(s){const el=typeof s==='number'?slides[s]:s;deck.scrollTo({top:el.offsetTop,behavior:'smooth'})}
+// sign-in
+const fn=form.querySelector('#dqn'),fm=form.querySelector('#dqm'),fe=form.querySelector('.ferr');
+const mobN=v=>{const d=String(v).replace(/[\s().-]/g,'');const m=d.match(/^(?:\+?63|0)?(9\d{9})$/);return m?'0'+m[1]:''};
+form.addEventListener('submit',e=>{e.preventDefault();const n=fn.value.trim().replace(/\s+/g,' ');
+  if(n.length<4||n.split(' ').length<2||!/^[\p{L} .'-]+$/u.test(n)){fe.textContent='Ilagay ang buong pangalan: pangalan at apelyido.';return}
+  const mob=mobN(fm.value);if(!mob){fe.textContent='Ilagay ang tamang mobile number (hal. 0917 123 4567).';return}
+  fe.textContent='';me={n,mob,at:Date.now()};st.who=me;st.p=st.p||{};save(st);start();snd('pt');rkRender()});
+qs.querySelector('#dqout').addEventListener('click',e=>{e.currentTarget.hidden=true;st.who=null;save(st);me=null;T=null;box.innerHTML='';bar.hidden=true;end.hidden=true;form.hidden=false;fn.value='';fm.value='';results();rkRender()});
+st.p=st.p||{};
+if(st.who&&st.who.n&&st.who.mob){me=st.who;start()}else{if(st.who&&st.who.n)fn.value=st.who.n;results()}
+// manager verify
+// ranking (data embedded in #rkdata; the owner republishes it from the manager box)
+const rkS=document.getElementById('rks');let RK={v:1,u:0,r:[]},rkView='m',rkOpen={};
+try{const j=JSON.parse(document.getElementById('rkdata').textContent);if(j&&Array.isArray(j.r))RK=j}catch(e){}
+function rkRows(v,data){const d=today();return(data||RK).r.filter(x=>v==='a'?true:v==='d'?x.d===d:x.d.slice(0,7)===d.slice(0,7))}
+function rkAgg(rows){const m={};rows.forEach(x=>{const a=m[x.k]||(m[x.k]={k:x.k,n:x.n,t:0,sum:0,best:0,perf:0,pass:0,pz:0,sec:0,days:[]});
+  const cok=x.cr===x.ct;a.n=x.n;a.t++;a.sum+=x.s;a.best=Math.max(a.best,x.s);if(x.s===TOTAL&&cok)a.perf++;if(x.s>=PASS&&cok)a.pass++;a.pz+=prizeOf(x.s,cok);a.sec+=x.sec||0;a.days.push(x)});
+  return Object.values(m).map(a=>(a.avg=a.sum/(a.t*TOTAL)*100,a.days.sort((p,q)=>p.d<q.d?1:-1),a)).sort((p,q)=>q.avg-p.avg||q.t-p.t||q.pz-p.pz||p.sec-q.sec)}
+function rkRender(){if(!rkS)return;const L=rkS.querySelector('#rkl'),M=rkS.querySelector('#rkm'),U=rkS.querySelector('#rku');
+  const rows=rkRows(rkView),mine=me?pid(me.n):'';
+  if(!rows.length){L.innerHTML='<div class="rke">'+(RK.r.length?'Wala pang result sa panahong ito.':'Wala pang result sa ranking.')+' Pagkatapos ng quiz, i-copy ang result at i-send sa GC. Ang manager ang maglalagay nito dito.</div>';M.innerHTML=''}
+  else{
+    const ag=rkAgg(rows);
+    L.innerHTML=ag.map((a,i)=>{const day=rkView==='d',x=a.days[0],cok=x.cr===x.ct;
+      const big=day?x.s+'<small>/ '+TOTAL+'</small>':Math.round(a.avg)+'%<small>average</small>';
+      const sub=day?(x.s>=PASS&&cok?'Pasado':'Hindi pasado')+' · '+fmt(x.sec||0)+' · '+(prizeOf(x.s,cok)?peso(prizeOf(x.s,cok)):'walang premyo')
+        :a.t+' take · '+a.pass+' pasado'+(a.perf?' · '+a.perf+' perfect':'')+' · '+peso(a.pz);
+      return '<div class="rk'+(i<3?' rkg'+(i+1):'')+(a.k===mine?' you':'')+'" data-k="'+esc(a.k)+'"><button type="button" aria-expanded="'+(!!rkOpen[a.k])+'"><span class="rn">'+(i+1)+'</span><span class="nm"><b>'+esc(a.n)+(a.k===mine?'<span class="me">IKAW</span>':'')+'</b><span>'+sub+'</span></span><span class="sc">'+big+'</span></button>'+
+      (rkOpen[a.k]?'<ul>'+a.days.map(y=>{const ok=y.s>=PASS&&y.cr===y.ct,z=prizeOf(y.s,y.cr===y.ct);return '<li class="'+(ok?'':'f')+'"><span>'+esc(y.d)+'</span><span>'+y.s+'/'+TOTAL+' · '+(y.m.length?y.m.length+' mali':'perfect')+' · '+(z?peso(z):'₱0')+'</span></li>'}).join('')+'</ul>':'')+'</div>'}).join('');
+    L.querySelectorAll('.rk>button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k;rkOpen[k]=!rkOpen[k];rkRender()}));
+    const cnt={};rows.forEach(x=>x.m.forEach(q=>{if(BY[q])cnt[q]=(cnt[q]||0)+1}));const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1]).slice(0,5);
+    M.innerHTML=top.length?'<div class="card"><div class="lbl">Pinakamadalas na mali</div><ol class="rkx">'+top.map(([q,n])=>'<li>'+esc(BY[q].q)+' <b>'+n+'×</b></li>').join('')+'</ol></div>':'';
+  }
+  const tot=rows.reduce((a,x)=>a+prizeOf(x.s,x.cr===x.ct),0);
+  U.textContent=(RK.u?'Huling update: '+new Date(RK.u).toLocaleString('en-US',{timeZone:'Asia/Manila',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Wala pang update')+(rows.length?' · Kabuuang premyo: '+peso(tot):'');
+}
+if(rkS){
+  rkS.querySelectorAll('#rkv button').forEach(b=>b.addEventListener('click',()=>{rkView=b.dataset.v;rkS.querySelectorAll('#rkv button').forEach(x=>x.classList.toggle('on',x===b));rkRender()}));
+  rkRender();
+  // manager: parse pasted results from GC, check codes, publish
+  let rkNew=[];
+  function rkParse(t){const out=[];t.split(/EasyRide Daily Quiz/i).slice(1).forEach(ch=>{
+    const g=re=>{const m=ch.match(re);return m?m[1].trim():''};
+    const n=g(/Pangalan:\s*([^\n]+)/).replace(/\s+/g,' '),mb=mobN(g(/Mobile:\s*([^\n]+)/)),d=g(/Petsa:\s*(\d{4}-\d{2}-\d{2})/),fin=g(/Natapos:\s*([0-9:]+\s*[AP]M)/i),tm=ch.match(/Natapos:[^(\n]*\((\d+)m (\d+)s\)/),
+      sc=g(/Score:\s*(\d+)\//),c=g(/Critical:\s*(\d+\/\d+)/),cd=g(/Code:\s*([A-Z0-9]+)/i),m=[...ch.matchAll(/✗\s*\[(\w+)\]/g)].map(x=>x[1]).sort();
+    const r={n,k:pid(n),d,s:+sc,cr:+(c.split('/')[0]||0),ct:+(c.split('/')[1]||0),sec:tm?(+tm[1])*60+(+tm[2]):0,m,f:fin};
+    r.ok=!!(n&&d&&sc&&c&&fin&&cd)&&code(mb?n+' '+mb:n,d,r.s,c,m.join(','),fin)===cd.toUpperCase()&&m.length===TOTAL-r.s&&r.s<=TOTAL;out.push(r)});return out}
+  const T2=rkS.querySelector('#rkt'),O=rkS.querySelector('#rko'),PB=rkS.querySelector('#rkp'),PO=rkS.querySelector('#rkpo');
+  rkS.querySelector('#rkc').addEventListener('click',()=>{const got=rkParse(T2.value),seen={};rkNew=[];PO.textContent='';
+    RK.r.forEach(x=>seen[x.k+'|'+x.d]=1);
+    if(!got.length){O.innerHTML='<div class="rko"><div class="bad">Walang nakitang result. I-paste ang buong result, kasama ang "EasyRide Daily Quiz" sa simula.</div></div>';PB.hidden=true;return}
+    O.innerHTML='<div class="rko">'+got.map(r=>{const key=r.k+'|'+r.d;let c,msg;
+      if(!r.ok){c='bad';msg='✗ Hindi tugma ang code. Hindi isasama.'}
+      else if(seen[key]){c='dup';msg='Nasa ranking na (unang result lang bawat araw).'}
+      else{seen[key]=1;rkNew.push(r);c='ok';msg='✓ Tugma. Isasama: '+r.s+'/'+TOTAL+', '+(prizeOf(r.s,r.cr===r.ct)?peso(prizeOf(r.s,r.cr===r.ct)):'walang premyo')}
+      return '<div class="'+c+'"><b>'+esc(r.n||'(walang pangalan)')+'</b> · '+esc(r.d||'?')+'<br>'+msg+'</div>'}).join('')+'</div>';
+    PB.hidden=!rkNew.length;PB.textContent='I-update ang ranking ('+rkNew.length+' bago)'});
+  PB.addEventListener('click',async()=>{if(!rkNew.length)return;PB.disabled=true;PO.className='fb';PO.textContent='Ina-update…';
+    const fail=m=>{PO.className='fb no';PO.textContent=m;PB.disabled=false};
+    let A=null;try{A=window.claude&&window.claude.use?await window.claude.use('artifact'):null}catch(e){A=null}
+    if(!A)return fail('Hindi ma-update dito. Buksan ang app gamit ang account ng may-ari, tapos subukan ulit.');
+    const TAG='<script type="application/json" id='+'"rkdata">';let src='';for(const u of['index.html',location.href.split('#')[0]]){try{const r=await fetch(u,{cache:'no-store'});const t=await r.text();if(/^\s*<!DOCTYPE html>/i.test(t)&&t.split(TAG).length===2){src=t;break}}catch(e){}}
+    if(!src)return fail('Hindi mabasa ang app. Subukan ulit mamaya.');
+    const re=/(<script type="application\/json" id="rkdata">)([\s\S]*?)(<\/script>)/;let base={v:1,u:0,r:[]};try{const j=JSON.parse(src.match(re)[2]);if(j&&Array.isArray(j.r))base=j}catch(e){}
+    const have={};base.r.forEach(x=>have[x.k+'|'+x.d]=1);
+    const add=rkNew.filter(x=>!have[x.k+'|'+x.d]).map(x=>({n:x.n,k:x.k,d:x.d,s:x.s,cr:x.cr,ct:x.ct,sec:x.sec,m:x.m,f:x.f}));
+    const next={v:1,u:Date.now(),r:base.r.concat(add).sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0)};
+    const html=src.replace(re,(m0,a,b,c)=>a+JSON.stringify(next).replace(/</g,'\\u003c')+c);
+    try{await A.publish(html);PO.className='fb ok2';PO.textContent='✓ Na-update ang ranking ('+add.length+' bago). Magre-reload ang app.';T2.value='';rkNew=[];PB.hidden=true}
+    catch(e){const k=String(e&&(e.code||e.message)||e);
+      fail(/not_writer|not_granted/.test(k)?'Ang may-ari lang ng app ang makakapag-update ng ranking.':/conflict/.test(k)?'May ibang update na sabay. Pindutin ulit ang I-check at I-update.':'Hindi na-update: '+k)}});
+}
+})();
+
+/* inspector challenge */
+document.querySelectorAll('.hunt').forEach(hu=>{
+  const sl=hu.closest('.s'),tip=hu.querySelector('.htip'),hv=hu.querySelector('.hv'),hi=hu.querySelector('.hi'),zs=[...hu.querySelectorAll('.hz')],li=[...hu.querySelectorAll('.hl li')],hn=hu.querySelector('.hn'),zm=hu.querySelector('.hzm');
+  let found=new Set(),shown=false;
+  sl._pending=()=>!shown&&found.size<zs.length;
+  const upd=()=>{hn.textContent=found.size+' / '+zs.length;hn.classList.toggle('done',found.size===zs.length)};
+  const hit=(k,rv)=>{zs[k].classList.add('on');if(rv)zs[k].classList.add('rv');li[k].hidden=false};
+  let sx,sy,mv;
+  hi.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;mv=false});
+  hi.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>10)mv=true});
+  hi.addEventListener('click',e=>{
+    if(mv)return;const r=hi.getBoundingClientRect(),sc=r.width/1890,x=(e.clientX-r.left)/sc,y=(e.clientY-r.top)/sc,pad=Math.max(35,16/sc);
+    let k=-1,best=1e9,kf=-1,bf=1e9;
+    zs.forEach((z,j)=>{const [a,b,c,d]=z.dataset.b.split(',').map(Number),dx=Math.max(a-x,0,x-c),dy=Math.max(b-y,0,y-d),dd=Math.hypot(dx,dy);if(dd>pad)return;if(!found.has(j)&&dd<best){best=dd;k=j}if(dd<bf){bf=dd;kf=j}});
+    if(k<0)k=kf;
+    if(k>=0&&!found.has(k)){found.add(k);hit(k);upd();snd(found.size===zs.length?'all':'ok');if(found.size===zs.length)resume(sl)}
+    else if(k<0){const m=document.createElement('span');m.className='miss';m.textContent='✕';m.style.left=(e.clientX-r.left)+'px';m.style.top=(e.clientY-r.top)+'px';hi.appendChild(m);setTimeout(()=>m.remove(),800);snd('no')}
+  });
+  zm.addEventListener('click',()=>{const f=hv.classList.toggle('fit');zm.textContent=f?'🔍 Zoom':'Buong sheet';zm.setAttribute('aria-pressed',!f);tip.hidden=f;snd('pt')});
+  hu.querySelector('.hshow').addEventListener('click',()=>{shown=true;zs.forEach((z,k)=>{if(!found.has(k))hit(k,true)});resume(sl)});
+  hu.querySelector('.hre').addEventListener('click',()=>{found=new Set();shown=false;zs.forEach(z=>z.classList.remove('on','rv'));li.forEach(l=>l.hidden=true);upd()});
+});
+/* sheet check */
+document.querySelectorAll('.audit').forEach(au=>{
+  let m='out';const st={out:{},in:{}};
+  const lists=[...au.querySelectorAll('.al')],seg=[...au.querySelectorAll('.seg button')];
+  const cur=()=>au.querySelector('.al[data-m="'+m+'"]');
+  const calc=()=>{const rs=[...cur().querySelectorAll('.ar')],v=st[m],y=rs.filter(r=>v[r.dataset.k]==='y').length,n=rs.filter(r=>v[r.dataset.k]==='n').length,t=rs.length,d=y+n;
+    $('apct').textContent=Math.round(y/t*100)+'%';$('acnt').textContent=d+' / '+t+' na-check';
+    const s=$('astat');s.className='ast'+(n?' no':d===t?' ok':'');
+    s.innerHTML=n?'<b>✗ '+n+' mali/blangko.</b> Ibalik sa unit handler para ayusin'+(m==='in'?'. Huwag munang papirmahin ang client.':' bago umalis ang sasakyan.'):d===t?'<b>✓ Kumpleto at tama.</b> '+(m==='in'?'Pwede nang papirmahin at i-send sa GC.':'Pwede nang i-release.'):'I-check ang bawat item ('+(t-d)+' pa).';
+    return {rs,v,y,n,t,d}};
+  lists.forEach(l=>l.querySelectorAll('.ar').forEach(r=>{
+    const set=val=>{const v=st[l.dataset.m];v[r.dataset.k]=v[r.dataset.k]===val?undefined:val;r.classList.toggle('y',v[r.dataset.k]==='y');r.classList.toggle('n',v[r.dataset.k]==='n');const c=calc();snd(v[r.dataset.k]==='n'?'no':c.d===c.t&&!c.n?'all':'tick')};
+    r.querySelector('.yb').addEventListener('click',()=>set('y'));r.querySelector('.nb').addEventListener('click',()=>set('n'));
+  }));
+  seg.forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;const sl=au.closest('.s');const y=au.getBoundingClientRect().top-deck.getBoundingClientRect().top;if(y<0)deck.scrollTo({top:deck.scrollTop+y-8,behavior:'smooth'});seg.forEach(x=>x.classList.toggle('on',x===b));lists.forEach(l=>l.hidden=l.dataset.m!==m);calc();snd('pt')}));
+  const txt=()=>{const c=calc(),pl=($('aplate').value||'').trim().toUpperCase()||'(walang plate)',dt=new Date().toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
+    const lab=r=>r.querySelector('span').textContent;
+    let o='EasyRide Sheet Check · '+(m==='out'?'OUT (Release)':'IN (Receive)')+'\nPlate: '+pl+' · '+dt+'\nScore: '+c.y+'/'+c.t+' ('+Math.round(c.y/c.t*100)+'%)\n';
+    o+=c.n?'Status: IBALIK, AYUSIN\n':c.d===c.t?'Status: OK ✓\n':'Status: HINDI PA TAPOS ANG CHECK\n';
+    const bad=c.rs.filter(r=>c.v[r.dataset.k]==='n'),un=c.rs.filter(r=>!c.v[r.dataset.k]);
+    if(bad.length)o+='\nMali o blangko:\n'+bad.map(r=>'✗ '+lab(r)).join('\n')+'\n';
+    if(un.length)o+='\nHindi pa na-check:\n'+un.map(r=>'• '+lab(r)).join('\n')+'\n';
+    return o};
+  $('acopy').addEventListener('click',async()=>{const t=txt(),b=$('acopy');let ok=false;
+    try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+    b.textContent=ok?'✓ Na-copy! I-paste sa GC':'Hindi ma-copy. I-screenshot na lang';snd(ok?'ok':'no');setTimeout(()=>b.textContent='Kopyahin ang report para sa GC',2500)});
+  $('areset').addEventListener('click',()=>{st[m]={};cur().querySelectorAll('.ar').forEach(r=>r.classList.remove('y','n'));calc()});
+  calc();
+});
+ui();setBar(0,0);
+}
+</script>
+</body>
+</html>
